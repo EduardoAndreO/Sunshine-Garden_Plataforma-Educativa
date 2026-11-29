@@ -1,0 +1,28 @@
+# CI mínimo (F0): instalar dependencias y correr los tests.
+# Se amplía en F1 (migraciones ×2 contra PostgreSQL) y F6 (cobertura, SonarCloud, E2E). Ver §8 del plan.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
