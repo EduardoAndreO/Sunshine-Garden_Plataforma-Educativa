@@ -145,7 +145,7 @@ flowchart TB
   user["👩‍🏫 Usuarias"]
   subgraph sg["Sunshine Garden"]
     pwa["📱 PWA<br/>Vite + JS, Service Worker"]
-    api["⚙️ API /api/*<br/>Vercel Functions, Node 20"]
+    api["⚙️ API /api/*<br/>Vercel Functions, Node 22"]
     db[("🗄️ PostgreSQL<br/>Supabase + RLS")]
     auth["🔐 Auth<br/>Supabase Auth"]
     files["🖼️ Fotos<br/>Supabase Storage, bucket privado"]

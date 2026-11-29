@@ -1,6 +1,6 @@
 # ADR-001: Monolito modular con capas limpias sobre Vite, Vercel y Supabase
 
-- **Estado:** Propuesto (borrador de la fase F0)
+- **Estado:** Propuesto (borrador de la fase F0). Node 22 LTS confirmado por Eduardo el 2026-11-28.
 - **Fecha:** 2026-11-28
 - **Autor:** Eduardo André Orellana Mejía
 
@@ -59,4 +59,3 @@ servidor, parches, respaldos y HTTPS, tiempo que no existe en un proyecto de un 
 
 **Pendientes**
 - ADR-002: frontera offline e idempotencia.
-- Confirmar la versión de Node (22 LTS propuesta; el plan original decía 20, que ya llegó a fin de vida).

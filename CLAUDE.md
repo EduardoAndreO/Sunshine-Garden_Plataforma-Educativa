@@ -19,7 +19,7 @@ commits convencionales. ADRs con las secciones exactas "Contexto", "Decisión" y
 
 ## Stack (decidido — ver ADR-001)
 - Frontend: Vite (multi-página) + JavaScript ES modules, sin framework. CSS propio mobile-first.
-- Backend: funciones serverless de Vercel en `/api/*` (Node 20) — solo adaptadores del borde.
+- Backend: funciones serverless de Vercel en `/api/*` (Node 22 LTS) — solo adaptadores del borde.
 - Datos/Auth/Storage: Supabase (PostgreSQL + Auth + RLS + Storage para fotos).
 - Tests: Vitest (unit + cobertura lcov), Playwright (E2E). CI: GitHub Actions. Calidad: SonarCloud.
 - Local: Docker Compose con PostgreSQL 16 para probar migraciones.

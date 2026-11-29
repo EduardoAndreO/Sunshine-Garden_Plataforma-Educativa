@@ -13,4 +13,4 @@ tests en el mismo prompt.
 Registrar aquí cada propuesta de la IA que se rechazó o se corrigió, y por qué. Es la evidencia para la pregunta 12
 de la defensa ("¿qué te propuso la IA que rechazaste o corregiste?").
 
-- 2026-11-28 · La IA señaló que el plan fija Node 20 y propuso Node 22: _pendiente de decisión de Eduardo_.
+- 2026-11-28 · La IA señaló que el plan fija Node 20 (fin de vida; Vercel ya no lo acepta y Vitest 5 exige >=22.12) y propuso Node 22. Eduardo eligió Node 22 LTS entre 22, 24 y mantener 20.
