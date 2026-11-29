@@ -1,0 +1,19 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y archivos temporales
+*.log
+*.tmp
+~$*
+
+# Respaldos locales
+*.bak
+*_backup/
+
+# Grabaciones de clase (no se suben al repo)
+_audio_clases/
+
+# Material de apoyo privado (transcripciones, fotos con datos de menores)
+_contexto/

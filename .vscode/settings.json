@@ -1,0 +1,7 @@
+{
+  // Puerto para la extensión Live Server
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.donotShowInfoMsg": true,
+  // Guardar automáticamente al cambiar de foco
+  "files.autoSave": "onFocusChange"
+}
