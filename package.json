@@ -1,0 +1,25 @@
+{
+  "name": "sunshine-garden",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PWA que reemplaza los libros administrativos del CEPB Dr. Miguel Paz Barahona por un registro único.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage --passWithNoTests",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
