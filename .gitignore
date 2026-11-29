@@ -17,3 +17,16 @@ _audio_clases/
 
 # Material de apoyo privado (transcripciones, fotos con datos de menores)
 _contexto/
+
+# Secretos: nunca se suben (regla 6). Solo .env.example, sin valores.
+.env
+.env.*
+!.env.example
+
+# Dependencias y artefactos generados
+node_modules/
+dist/
+coverage/
+.vercel/
+playwright-report/
+test-results/
