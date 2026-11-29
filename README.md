@@ -1,111 +1,110 @@
-# 🎒 Registro y Control de Material Didáctico — Jardín "Sunshine Garden"
+# 🌻 Sunshine Garden
 
-> Aplicación web **standalone en un solo archivo** para llevar la cuenta del material didáctico que dejan las familias y controlar la asistencia de los niños del grupo Estrellitas (5 años).
+> PWA mobile-first que reemplaza los libros administrativos del **CEPB Dr. Miguel Paz Barahona** (San Pedro Sula,
+> Honduras) por **un solo registro**: cada dato se escribe una vez y los reportes oficiales se derivan de él.
 
-**Sin librerías. Sin frameworks. Sin `npm install`. Sin internet.** Solo HTML + CSS + JavaScript nativo, con las ilustraciones embebidas en el propio archivo.
+**Código de verificación del capstone: `LEARN-CAP-A932044F`**
 
-![Login](docs/capturas/p01-login.png)
+Proyecto final de **Ingeniería de Software II (CEUTEC)** · "Capstone · Tu producto, versión ingeniero" ·
+Autor: Eduardo André Orellana Mejía.
 
-## ✨ Características
+---
 
-- 👑 **Modo maestra (admin)**: alta/baja/edición de materiales, registro de entregas, inscripción de niños y pase de lista.
-- 👨‍👩‍👧 **Modo familia (solo consulta)**: los padres ven el material aportado y la asistencia de su hijo, sin poder modificar nada.
-- 📦 **Catálogo de 7 materiales**: cuadernos, lápices, plastilina, block doble raya, crayones, temperas y libros académicos para niños de 5 años.
-- 🚚 **Entregas de las familias**: cada entrega suma piezas al stock; el total siempre se recalcula (`stock = piezas iniciales + entregas`), nunca se almacena, así no se desincroniza.
-- ✅ **Asistencia con pase de lista**: Presente = 1, Tardanza = 0.5, Ausente = 0, con porcentaje automático por niño.
-- 🧪 **31 pruebas integradas**: unitarias + MOCK de base de datos + STUBS de reloj/almacenamiento/avisos, ejecutables desde la pestaña "Pruebas".
-- 💾 **Persistencia**: los datos viven en un Mock dentro del HTML y se guardan en `localStorage` del navegador.
-- 🎨 **Interfaz amigable y animada**: mascotas animalitas, emojis y animaciones CSS (aparecer, flotar, mecer, saltito).
-- 📱 **Responsive**: escritorio, tablet y móvil sin scroll horizontal.
+## El problema
 
-| Panel maestra | Material (CRUD) |
-|---|---|
-| ![Panel](docs/capturas/p02-panel.png) | ![Material](docs/capturas/p03-material.png) |
+El jardín lleva siete libros rayados escritos a mano (matrícula, Parte Mensual, inventario, asistencia docente, actas,
+Gobierno Escolar y Cuadro de Promoción). Los mismos datos se copian de un libro a otro y las cifras dejan de coincidir:
+la matrícula dice 22 alumnos y el Parte Mensual de noviembre reporta 21. Cada corrección obliga a reescribir la página
+y volver a firmarla y sellarla.
 
-| Asistencia | Vista familia (solo lectura) |
-|---|---|
-| ![Asistencia](docs/capturas/p04-asistencia.png) | ![Mi hijo](docs/capturas/p06-mihijo.png) |
+## La feature insignia: Parte Mensual automático
 
-## 🚀 Cómo ejecutarla
+Al registrar un ingreso, egreso o traslado, el parte se recalcula solo:
 
-### Opción 1 · Doble clic
-Abre `index.html` con cualquier navegador (Chrome, Edge, Firefox). No necesita servidor ni instalación.
-
-### Opción 2 · VS Code + Live Server (recomendada)
-1. Abre esta carpeta en VS Code: **Archivo → Abrir carpeta…**
-2. VS Code te ofrecerá instalar la extensión recomendada **Live Server** (carpeta `.vscode/`). Acepta e instala.
-3. Clic derecho sobre `index.html` → **Open with Live Server**.
-4. Se abre en `http://localhost:5500` con recarga automática.
-
-### Opción 3 · Terminal
-```bash
-cd registro-material-jardin
-python3 -m http.server 5500     # ó: npx serve .
 ```
-Abre `http://localhost:5500` en el navegador.
+final = inicial + ingresos − egresos − traslados      (por niñas y por varones)
+```
 
-## 🔑 Cuentas de demostración
+con **0 diferencias** contra la matrícula y en el formato del libro, listo para imprimir.
 
-| Rol | Correo | Contraseña |
+## Usuarias
+
+| Usuaria | Rol | Puede |
 |---|---|---|
-| 👑 Maestra (admin) | `maestra.ana@gmail.com` | `escuela2025` |
-| 🐰 Familia de Lucía | `papa.lucia@gmail.com` | `jardin123` |
-| 🐼 Familia de Diego | `mama.diego@gmail.com` | `jardin123` |
+| Directora y docente | `admin` | Todo: registrar, corregir, generar reportes, gestionar usuarias |
+| Asistente | `editora` | Registrar y consultar; no borra ni gestiona usuarias |
 
-> 💡 En la pantalla de login hay **accesos rápidos** que rellenan estos datos por ti; después pulsa "Iniciar sesión".
->
-> ✉️ El validador exige un correo con formato válido (debe llevar `@` y punto en el dominio) y contraseña de mínimo 6 caracteres.
+## Arquitectura
 
-## 🧪 Pruebas del sistema
+Monolito modular con capas limpias (cebolla). Las dependencias apuntan siempre hacia el dominio.
 
-Entra como maestra → pestaña **🧪 Pruebas** → botón **▶️ Ejecutar las 31 pruebas**.
+| Capa | Carpeta | Depende de |
+|---|---|---|
+| Dominio (reglas puras) | `src/domain` | nada |
+| Casos de uso | `src/application` | dominio y puertos (repos inyectados) |
+| Infraestructura | `src/infrastructure` | implementa los puertos (Supabase, IndexedDB) |
+| Borde | `src/ui`, `api/` | casos de uso |
 
-![Pruebas](docs/capturas/p07-pruebas-ok.png)
+- Diagramas C4 (niveles 1 y 2): [`docs/arquitectura.md`](docs/arquitectura.md)
+- Decisión de arquitectura: [`docs/adr/ADR-001-arquitectura.md`](docs/adr/ADR-001-arquitectura.md)
+- Plan completo, fases y entregables: [`docs/PLAN-PROYECTO.md`](docs/PLAN-PROYECTO.md)
 
-La suite cubre 5 grupos, todo con el runner propio (0 dependencias):
+## Stack
 
-1. **Validador** — correos gmail válidos, con subdominio, sin `@`, sin punto, vacíos; cantidades enteras positivas.
-2. **Sesión** — credenciales correctas, contraseña inválida, correo desconocido, roles.
-3. **CRUD y cálculos** — crear/editar/eliminar material, entregas que suman stock, límite 100 % en avance, integridad al eliminar.
-4. **Asistencia** — valores P/T/A, porcentaje (8 presentes + 2 tardanzas = 90 %), días sin marcar.
-5. **Stubs y sincronización** — reloj fijo, almacenamiento en memoria, avisos capturados, persistencia del Mock.
+Vite (multi-página) + JavaScript con ES modules, sin framework · funciones serverless de Vercel en `/api` ·
+Supabase (PostgreSQL + Auth + RLS + Storage) · Vitest y Playwright · GitHub Actions · Docker Compose con
+PostgreSQL 16 para probar migraciones.
 
-## 💾 Datos y persistencia
+## Cómo correrlo
 
-- Al primer arranque se siembran datos de ejemplo: 7 materiales, 8 niños con avatares, 16 entregas y 15 días de asistencia.
-- Todo se guarda en `localStorage` (clave `sunshineGarden_v1`), así que al cerrar y reabrir la app los datos siguen ahí.
-- Para restablecer los datos de ejemplo, abre la consola del navegador (F12) y ejecuta:
+Requisitos: Node.js 22.12 o superior y, para la base local, Docker.
 
-```js
-localStorage.removeItem('sunshineGarden_v1'); location.reload();
+```bash
+npm install
+npm run dev          # servidor local de Vite
+npm test             # tests con Vitest
+npm run test:cov     # cobertura (lcov)
 ```
 
-## 🗂️ Estructura del proyecto
+Base de datos local (las migraciones llegan en la fase F1):
 
-```
-registro-material-jardin/
-├── index.html                  ← la aplicación completa (HTML + CSS + JS + imágenes)
-├── README.md
-├── LICENSE
-├── .gitignore
-├── .vscode/                    ← recomendaciones para VS Code (Live Server)
-└── docs/
-    ├── INSTRUCCIONES-GITHUB.md ← guía paso a paso para subir el repositorio
-    └── capturas/               ← pantallazos de la app
+```bash
+cp .env.example .env # completá los valores; .env nunca se sube
+npm run db:up        # PostgreSQL 16 en Docker
 ```
 
-## 🛠️ Detalles técnicos
+## Estructura
 
-- **Un solo archivo**: CSS, JavaScript y las 5 ilustraciones van embebidos (base64 / data URI) → **cero referencias externas**, funciona sin internet.
-- **POO nativa (ES6)**: `Validador`, `MockDB`, `Sesion`, `RepoMateriales`, `GestorAsistencia` y `Calculadora`; cada clase con una sola responsabilidad, sin redundancia.
-- **Delegación de eventos**: un único listener global con `data-accion`, en lugar de listeners repetidos por botón.
-- **Cálculos derivados**: stock y porcentajes se recalculan en cada render; nunca se guardan duplicados (imposible que se desincronicen).
-- **Pruebas con mocks y stubs**: `crearAlmacenStub()` (Map en memoria), `crearRelojStub()` (fecha fija) y `crearNotificadorStub()` aíslan la lógica del navegador.
+```
+api/              adaptadores HTTP (Vercel Functions)
+migrations/       SQL numerado e idempotente + seeds/
+scripts/          migrate.mjs, db-export.mjs
+src/domain/       reglas del negocio, sin dependencias externas
+src/application/  casos de uso
+src/infrastructure/ repos Supabase y en memoria, cola offline
+src/ui/           páginas, componentes y estilos
+public/           manifest, service worker, íconos
+tests/            unit/, integration/, e2e/
+docs/             plan, arquitectura, ADRs, bitácora de IA, checkpoints
+```
 
-## 📤 Subirlo a GitHub desde VS Code
+## Datos de menores
 
-Guía paso a paso (terminal e interfaz gráfica) en **[docs/INSTRUCCIONES-GITHUB.md](docs/INSTRUCCIONES-GITHUB.md)**.
+El sistema maneja datos de niños y niñas. **Los datos reales nunca entran a este repositorio**, ni a los seeds, ni a
+las capturas, ni al entorno demo, que usa datos ficticios. El archivo `.env` está en `.gitignore`; `.env.example` no
+tiene valores.
 
-## 📄 Licencia
+## Flujo de trabajo
 
-MIT — libre para uso educativo. Ver [LICENSE](LICENSE).
+Trunk-based con ramas cortas `feature/*` y `fix/*`, un PR por objetivo y
+[Conventional Commits](https://www.conventionalcommits.org/es/). El uso de IA se registra en
+[`docs/bitacora-ia.md`](docs/bitacora-ia.md).
+
+## Antecedente
+
+La versión 1 fue un prototipo en un solo `index.html` con datos simulados. Se conserva en la etiqueta
+[`v1-prototipo`](../../tree/v1-prototipo); sus capturas están en `docs/capturas/`.
+
+## Licencia
+
+[MIT](LICENSE)
