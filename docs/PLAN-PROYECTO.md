@@ -79,7 +79,7 @@ y en la **presentación**. Es público por diseño: prueba que el repo es tuyo.
 
 | # | Entregable | Lo que la plataforma verifica | Cómo lo cumplimos | Fase |
 |---|---|---|---|---|
-| 1 | Cliente real y feature construida ✅ (ya cargado) | Narrativa; el profesor puede contactar al cliente | Texto del Paso 1. ⚠️ Revisar el apellido de la clienta (ver §11) | — |
+| 1 | Cliente real y feature construida ✅ (ya cargado) | Narrativa; el profesor puede contactar al cliente | Texto del Paso 1. Apellido confirmado: Peña (29-nov) | — |
 | 2 | Repositorio del producto | Repo público; **≥25 commits en ≥5 días distintos**; README sustancial; **sin secretos** (.env, llaves, tokens); código de verificación en el README. Conviene pegar la URL desde el día 1 | Crear el repo y pegar la URL **hoy**; commits diarios; `.env` en `.gitignore`; README completo | F0 |
 | 3 | Refactor con Clean Code | Ruta del archivo; **SHA del commit** que lo modifica; nombre de la función renombrada o extraída tal como quedó; smell + técnica + cómo verificaste que no rompiste nada | Refactor real y documentado en el dominio (por ejemplo, extraer `calcularFinalPorSexo` de `generarParteMensual`) en su propio commit `refactor(...)`, con tests verdes antes y después | F2 |
 | 4 | Flujo Git profesional | **≥3 PRs mergeados** desde ramas de trabajo; **≥60 % de commits recientes con formato convencional** (API de GitHub); enlace al mejor PR; explicar el flujo y qué revisas antes de mergear | Trunk-based: `feature/*`, PR con QUÉ / POR QUÉ / cómo probar, merge. Un PR por fase como mínimo | F0 → F7 |
@@ -407,7 +407,7 @@ código propio · 100 % de DNI inválidos rechazados (tests) · Elisa genera sol
 |---|---|
 | Módulos 8 (DevOps/CI/Cloud), 9 (IA) y 10 (capstone) bloqueados | Cuando se liberen, leerlos y ajustar §2, §8 y la F7 |
 | Entregables 12–18 bloqueados (M8, M9) | Leerlos cuando se liberen y ajustar §2 |
-| Apellido de la clienta: el entregable 1 en la plataforma dice "Elisa Nohemy **Peña**" y el documento Paso 1 dice "**Mejía**" | Confirmar el nombre correcto; el profesor puede contactarla |
+| Apellido de la clienta: el entregable 1 en la plataforma dice "Elisa Nohemy **Peña**" y el documento Paso 1 dice "**Mejía**" | ✅ Resuelto el 29-nov: Eduardo confirmó "Peña" |
 | Nombre de la asistente y fecha de sustentación | Confirmar con Elisa y el profesor |
 | Datos reales de menores | Solo en producción; demo y repo con datos ficticios |
 | Dependencia de Supabase | Repository + SQL estándar portable (ADR-001) |

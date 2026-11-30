@@ -7,16 +7,13 @@
 
 | Dato | Valor |
 |---|---|
-| Nombre | Prof. Elisa Nohemy **[apellido pendiente de confirmar: Mejía o Peña]** |
+| Nombre | Prof. Elisa Nohemy Peña |
 | Cargo | Directora y única docente del jardín |
 | Centro educativo | Centro de Educación Prebásica (CEPB) Dr. Miguel Paz Barahona |
 | Ubicación | Barrio Paz Barahona, San Pedro Sula, Cortés, Honduras |
 | Dependencia | Dirección Distrital #23 de la Secretaría de Educación (sector público, área urbana) |
 | Grupo atendido | 22 niños y niñas de tercer grado de prebásica, jornada matutina |
 | Dispositivo principal | Celular Android |
-
-> ⚠️ **Pendiente:** el documento Paso 1 dice "Mejía" y el entregable 1 cargado en la plataforma dice "Peña". Eduardo
-> confirma el apellido correcto y se unifica aquí, en `CLAUDE.md` y en la plataforma.
 
 **Relación con el autor.** La clienta es familiar de Eduardo. Se declara desde el inicio: permite validar cada versión
 en persona, pero es un riesgo de sesgo; por eso los criterios de éxito son medibles y no dependen de su opinión.
