@@ -58,4 +58,5 @@ servidor, parches, respaldos y HTTPS, tiempo que no existe en un proyecto de un 
   (RLS, `UNIQUE`, `CHECK`).
 
 **Pendientes**
-- ADR-002: frontera offline e idempotencia.
+- ADR-002: Supabase en la nube como base de datos y autenticación, sin Docker local ([ver](ADR-002-supabase-sin-docker.md)).
+- ADR-003: frontera offline e idempotencia.
