@@ -6,7 +6,7 @@
 ## Qué es
 Plataforma web PWA (mobile-first) que reemplaza los libros administrativos del **CEPB Dr. Miguel Paz Barahona**
 (San Pedro Sula). Clienta real: Prof. Elisa Nohemy Mejía (directora y docente, 55 años, Android).
-Proyecto final de **Ingeniería de Software II (CEUTEC)** — "Capstone · Tu producto, versión ingeniero" (14 entregables,
+Proyecto final de **Ingeniería de Software II (CEUTEC)** — "Capstone · Tu producto, versión ingeniero" (18 entregables,
 se califica en sustentación). Autor: Eduardo André Orellana Mejía.
 
 **Feature insignia:** Parte Mensual automático. `final = inicial + ingresos − egresos − traslados`, separado por niñas y varones,

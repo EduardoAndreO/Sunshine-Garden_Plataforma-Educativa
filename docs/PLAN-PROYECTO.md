@@ -10,7 +10,7 @@ Las marcas indican de dónde sale cada requisito.
 | Marca | Fuente |
 |---|---|
 | **[P]** | Texto leído en la plataforma del curso (módulos 1–7, secciones "Tu Proyecto final" y prácticas) |
-| **[C]** | Captura del capstone (lista de 14 entregables) y grabación de la clase del 3-nov |
+| **[C]** | Captura del capstone (lista original de 14 entregables, reemplazada por la de 18 del 28-nov) y grabación de la clase del 3-nov |
 | **[E]** | Lo que Eduardo indicó de memoria (idempotencia, carpeta de migraciones, demos) |
 | **[D]** | Documento "Paso 1 · Cliente real y feature" (19-nov-2026) |
 | **[T]** | Lo que dijo el profesor en clase (transcripción de las 12 grabaciones, 21-oct a 27-nov) |
@@ -18,9 +18,8 @@ Las marcas indican de dónde sale cada requisito.
 
 **Pendiente de confirmar:** los módulos 8, 9 y 10 están bloqueados por el docente.
 ✅ **Resuelto el 28-nov:** la lista actual tiene 18 entregables y está en §2. **El 18-nov el profesor cambió el capstone** ("el proyecto ha sufrido un par de cambios para orientarles mejor") [T].
-La lista de 14 entregables de §2 es la del 3-nov, así que el orden y los nombres pueden haber cambiado. Por ejemplo, el
-20-nov dijo que el M6 habilitaba el "entregable 7", y en la lista vieja el 7 era PWA. Hay que tomar capturas de la
-lista actual antes de la fase F1 (ver §11).
+La lista vieja de 14 entregables era la del 3-nov; la de §2 ya es la actual de 18, leída en la plataforma el 28-nov.
+Los entregables 12 a 18 siguen bloqueados hasta los módulos 8 y 9: al liberarse, revisar sus detalles en §2 (ver §11).
 
 ### 0.1 Lo que el profesor dijo en clase que cambia el proyecto [T]
 - **Formato:** el proyecto es **individual** y vale ~25–30 puntos. El capstone está abierto todo el trimestre y cierra en
