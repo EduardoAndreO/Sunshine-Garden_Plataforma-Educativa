@@ -10,7 +10,7 @@ Las marcas indican de dónde sale cada requisito.
 | Marca | Fuente |
 |---|---|
 | **[P]** | Texto leído en la plataforma del curso (módulos 1–7, secciones "Tu Proyecto final" y prácticas) |
-| **[C]** | Captura del capstone (lista de 14 entregables) y grabación de la clase del 3-nov |
+| **[C]** | Captura del capstone (lista original de 14 entregables, reemplazada por la de 18 del 28-nov) y grabación de la clase del 3-nov |
 | **[E]** | Lo que Eduardo indicó de memoria (idempotencia, carpeta de migraciones, demos) |
 | **[D]** | Documento "Paso 1 · Cliente real y feature" (19-nov-2026) |
 | **[T]** | Lo que dijo el profesor en clase (transcripción de las 12 grabaciones, 21-oct a 27-nov) |
@@ -18,9 +18,8 @@ Las marcas indican de dónde sale cada requisito.
 
 **Pendiente de confirmar:** los módulos 8, 9 y 10 están bloqueados por el docente.
 ✅ **Resuelto el 28-nov:** la lista actual tiene 18 entregables y está en §2. **El 18-nov el profesor cambió el capstone** ("el proyecto ha sufrido un par de cambios para orientarles mejor") [T].
-La lista de 14 entregables de §2 es la del 3-nov, así que el orden y los nombres pueden haber cambiado. Por ejemplo, el
-20-nov dijo que el M6 habilitaba el "entregable 7", y en la lista vieja el 7 era PWA. Hay que tomar capturas de la
-lista actual antes de la fase F1 (ver §11).
+La lista vieja de 14 entregables era la del 3-nov; la de §2 ya es la actual de 18, leída en la plataforma el 28-nov.
+Los entregables 12 a 18 siguen bloqueados hasta los módulos 8 y 9: al liberarse, revisar sus detalles en §2 (ver §11).
 
 ### 0.1 Lo que el profesor dijo en clase que cambia el proyecto [T]
 - **Formato:** el proyecto es **individual** y vale ~25–30 puntos. El capstone está abierto todo el trimestre y cierra en
@@ -80,7 +79,7 @@ y en la **presentación**. Es público por diseño: prueba que el repo es tuyo.
 
 | # | Entregable | Lo que la plataforma verifica | Cómo lo cumplimos | Fase |
 |---|---|---|---|---|
-| 1 | Cliente real y feature construida ✅ (ya cargado) | Narrativa; el profesor puede contactar al cliente | Texto del Paso 1. ⚠️ Revisar el apellido de la clienta (ver §11) | — |
+| 1 | Cliente real y feature construida ✅ (ya cargado) | Narrativa; el profesor puede contactar al cliente | Texto del Paso 1. Apellido confirmado: Peña (29-nov) | — |
 | 2 | Repositorio del producto | Repo público; **≥25 commits en ≥5 días distintos**; README sustancial; **sin secretos** (.env, llaves, tokens); código de verificación en el README. Conviene pegar la URL desde el día 1 | Crear el repo y pegar la URL **hoy**; commits diarios; `.env` en `.gitignore`; README completo | F0 |
 | 3 | Refactor con Clean Code | Ruta del archivo; **SHA del commit** que lo modifica; nombre de la función renombrada o extraída tal como quedó; smell + técnica + cómo verificaste que no rompiste nada | Refactor real y documentado en el dominio (por ejemplo, extraer `calcularFinalPorSexo` de `generarParteMensual`) en su propio commit `refactor(...)`, con tests verdes antes y después | F2 |
 | 4 | Flujo Git profesional | **≥3 PRs mergeados** desde ramas de trabajo; **≥60 % de commits recientes con formato convencional** (API de GitHub); enlace al mejor PR; explicar el flujo y qué revisas antes de mergear | Trunk-based: `feature/*`, PR con QUÉ / POR QUÉ / cómo probar, merge. Un PR por fase como mínimo | F0 → F7 |
@@ -123,7 +122,9 @@ Monolito modular con capas limpias, Vite (multi-página) + JS sin framework, fun
 - **Lo que se acepta perder:** dependencia del proveedor Supabase. Se mitiga con el patrón Repository y con migraciones
   SQL estándar que corren en cualquier PostgreSQL.
 
-**ADR-002 (borrador):** frontera offline e idempotencia. Detalle en §6.
+**ADR-002 (aceptado el 29-nov):** Supabase en la nube como base de datos y Auth, sin Docker local. Ver `docs/adr/ADR-002-supabase-sin-docker.md`.
+
+**ADR-003 (borrador):** frontera offline e idempotencia. Detalle en §6.
 
 ### 3.2 C4 nivel 1 — Contexto (sin tecnologías)
 ```mermaid
@@ -163,8 +164,8 @@ flowchart TB
 sunshine-garden/
 ├── CLAUDE.md                      ← reglas para Claude Code
 ├── README.md                      ← qué es, cómo correr, demo, código de verificación
-├── .env.example                   ← SUPABASE_URL=, SUPABASE_ANON_KEY=, DATABASE_URL= (sin valores)
-├── package.json  vite.config.js  vercel.json  docker-compose.yml  sonar-project.properties
+├── .env.example                   ← VITE_SUPABASE_URL=, VITE_SUPABASE_ANON_KEY=, DATABASE_URL= (sin valores)
+├── package.json  vite.config.js  vercel.json  sonar-project.properties
 ├── .github/workflows/ci.yml
 ├── migrations/                    ← SQL idempotente, se ejecuta en cualquier PostgreSQL
 │   ├── 0000_compat_auth.sql       ← crea auth.uid() solo si no existe (Postgres puro / CI)
@@ -177,7 +178,7 @@ sunshine-garden/
 │   ├── seeds/0001_roles_config.sql ← roles y configuración por defecto
 │   ├── seeds/0002_admin_demo.sql  ← usuario administrador demo (solo entorno demo)
 │   ├── seeds/0003_datos_demo.sql  ← datos FICTICIOS (ON CONFLICT DO NOTHING)
-│   └── README.md                  ← cómo ejecutar en Docker, Supabase u otro servidor
+│   └── README.md                  ← cómo ejecutar en el CI, Supabase u otro servidor
 ├── scripts/
 │   ├── migrate.mjs                ← aplica en orden, registra en schema_migrations, transacción por archivo
 │   └── db-export.mjs              ← genera docs/db-export.json
@@ -202,11 +203,11 @@ sunshine-garden/
 ├── public/  manifest.json  sw.js  offline.html  404.html  robots.txt  icons/192.png  icons/512.png
 ├── tests/
 │   ├── unit/                      ← dominio + casos de uso con repos de memoria
-│   ├── integration/               ← repos contra PostgreSQL real (Docker / CI)
+│   ├── integration/               ← repos contra PostgreSQL real (CI / Supabase demo)
 │   └── e2e/                       ← Playwright: login, registrar egreso, ver parte
 └── docs/
     ├── PLAN-PROYECTO.md  arquitectura.md  cliente.md  bitacora-ia.md  reflexion.md
-    ├── adr/ ADR-001-arquitectura.md  ADR-002-offline-idempotencia.md
+    ├── adr/ ADR-001-arquitectura.md  ADR-002-supabase-sin-docker.md  ADR-003-offline-idempotencia.md
     ├── db-export.json
     ├── checkpoints/ CP-00.md …     ← puntos de control cortos para retomar sin releer todo
     ├── evidencias/
@@ -264,7 +265,7 @@ y solo existen en el entorno demo, nunca en producción.
    `schema_migrations`. Si un archivo ya aplicado cambió, se detiene con error en vez de aplicarlo encima. Así se cumple
    automáticamente la regla del profesor de "no se edita, se crea la siguiente".
 4. **Portabilidad:** `0000_compat_auth.sql` crea el esquema `auth` y la función `auth.uid()` solo si no existen. Así las
-   políticas RLS se crean igual en un PostgreSQL puro (Docker o CI) que en Supabase, sin pisar las funciones de Supabase.
+   políticas RLS se crean igual en un PostgreSQL puro (el del CI) que en Supabase, sin pisar las funciones de Supabase.
 5. Solo hace falta `DATABASE_URL`: `npm run db:migrate` en Windows, Linux, Mac o en el CI. También hay un camino sin Node:
    `psql "$DATABASE_URL" -f` por archivo, documentado en `migrations/README.md`.
 6. **Prueba automática de idempotencia en el CI:** levantar PostgreSQL → migrar → migrar otra vez → comparar
@@ -289,7 +290,7 @@ CREATE POLICY movimientos_lectura ON movimientos FOR SELECT
 
 ---
 
-## 6. PWA, offline e idempotencia (ADR-002) [P][S]
+## 6. PWA, offline e idempotencia (ADR-003) [P][S]
 
 - **Caché:** `CACHE = 'sunshine-garden-v1'` (nombre exacto; la plataforma lo pregunta). Estáticos cache-first con
   `offline.html` de respaldo; `/api/*` network-first con lo último guardado como respaldo.
@@ -350,7 +351,7 @@ CREATE POLICY movimientos_lectura ON movimientos FOR SELECT
 
 ## 8. Calidad, tests y CI [P M4][S]
 - **Pirámide:** muchos unit tests (dominio y casos de uso con repos de memoria), algunos de integración (repos contra
-  PostgreSQL en Docker o CI) y pocos E2E (login → registrar egreso → parte cuadra).
+  PostgreSQL en el CI o en Supabase demo) y pocos E2E (login → registrar egreso → parte cuadra).
 - **Casos borde obligatorios del dominio:** DNI con departamento 00 o 19, menos de 13 dígitos o letras; fecha de
   nacimiento futura o inválida; parte con 0 movimientos; egreso de un alumno ya inactivo; doble envío del mismo uuid;
   bien con código repetido; asistencia duplicada el mismo día.
@@ -368,12 +369,12 @@ CREATE POLICY movimientos_lectura ON movimientos FOR SELECT
 | Fase | Objetivo | Definición de terminado | Entregables |
 |---|---|---|---|
 | **F0 · Fundación** | Repo profesional desde cero | Repo **público en GitHub** `sunshine-garden` con la URL pegada en el entregable 2 y el código `LEARN-CAP-A932044F` en el README; estructura de §3.4; `CLAUDE.md`; README; `.env.example`; `.gitignore`; main protegida; CI mínimo verde; ADR-001 y C4 en borrador; `docs/cliente.md`; bitácora de IA iniciada; el prototipo v1 se conserva en la rama o etiqueta `v1-prototipo` | 2, 4, 7 (borrador), 13, 16 |
-| **F1 · Base de datos** | Esquema real, seguro e idempotente | Migraciones 0000–0006 (incluye la tabla `eventos`) + seeds con roles, admin demo y datos demo; `docker compose` local; migrar ×2 sin cambios (test en CI); "clonar → migrar → funciona" probado desde cero; RLS en las 13 tablas; `db-export.json` cumple los mínimos | 9 |
+| **F1 · Base de datos** | Esquema real, seguro e idempotente | Migraciones 0000–0006 (incluye la tabla `eventos`) + seeds con roles, admin demo y datos demo; migrar ×2 sin cambios (test en CI); "clonar → migrar → funciona" probado desde cero; RLS en las 13 tablas; `db-export.json` cumple los mínimos | 9 |
 | **F2 · Dominio con TDD (DDD)** | Reglas del negocio blindadas: el eje de la defensa | Toda la lógica de negocio en `src/domain` (`dni`, `fechas`, `parteMensual`, `movimiento`, `bien`, …) con historia red→green; casos de uso con repos inyectados; repos de memoria; cobertura del dominio ~100 % | 3, 5, 6 |
 | **F3 · Feature insignia end-to-end** | Parte Mensual real | Login con roles; alumnos y encargados (búsqueda por nombre, teléfono en ≤3 toques); registrar ingreso, egreso y traslado; parte por sexo con verificación "0 diferencias"; vista imprimible con el formato del libro | 1 (la feature que se demuestra) |
 | **F4 · Publicado, PWA y seguro** | URL viva con dominio propio | Vercel + dominio; `/api/health`; 404, `robots.txt`, Open Graph, favicon; manifest + SW + `offline.html`; cola offline idempotente; cabeceras; ruta privada sin fuga; rate limiting (429) y códigos HTTP estándar; consumidor de `eventos` funcionando; prueba de carga con reporte | 8, 10, 11 |
 | **F5 · Resto de libros** | Inventario, asistencia docente, actas, Gobierno Escolar, Promoción | Cada módulo con su caso de uso + tests; el inventario con 1 fila por unidad e historial | — (criterios de éxito) |
-| **F6 · Calidad y arquitectura** | Evidencia de ingeniería | SonarCloud sin bugs ni vulnerabilidades; E2E; C4 N1 y N2 finales; ADR-001 y ADR-002 finales | 7, 12, 13 |
+| **F6 · Calidad y arquitectura** | Evidencia de ingeniería | SonarCloud sin bugs ni vulnerabilidades; E2E; C4 N1 y N2 finales; ADR-001, ADR-002 y ADR-003 finales | 7, 12, 13 |
 | **F7 · Entrega y sustentación** | Paquete completo | Entorno demo con datos ficticios y recorrido guiado; presentación HTML autocontenida; evidencias en 3 tamaños; bitácora de IA con hashes; reflexión; re-export del modelo (<45 días); prueba con Elisa de los criterios de éxito | 14–18, re-export del 9 |
 
 **Orden de prioridad si falta tiempo:** F0 → F1 → F2 → F3 → F4 → F6 → F7. F5 se recorta a inventario + asistencia.
@@ -406,7 +407,7 @@ código propio · 100 % de DNI inválidos rechazados (tests) · Elisa genera sol
 |---|---|
 | Módulos 8 (DevOps/CI/Cloud), 9 (IA) y 10 (capstone) bloqueados | Cuando se liberen, leerlos y ajustar §2, §8 y la F7 |
 | Entregables 12–18 bloqueados (M8, M9) | Leerlos cuando se liberen y ajustar §2 |
-| Apellido de la clienta: el entregable 1 en la plataforma dice "Elisa Nohemy **Peña**" y el documento Paso 1 dice "**Mejía**" | Confirmar el nombre correcto; el profesor puede contactarla |
+| Apellido de la clienta: el entregable 1 en la plataforma dice "Elisa Nohemy **Peña**" y el documento Paso 1 dice "**Mejía**" | ✅ Resuelto el 29-nov: Eduardo confirmó "Peña" |
 | Nombre de la asistente y fecha de sustentación | Confirmar con Elisa y el profesor |
 | Datos reales de menores | Solo en producción; demo y repo con datos ficticios |
 | Dependencia de Supabase | Repository + SQL estándar portable (ADR-001) |

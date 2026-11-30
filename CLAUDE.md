@@ -5,8 +5,8 @@
 
 ## Qué es
 Plataforma web PWA (mobile-first) que reemplaza los libros administrativos del **CEPB Dr. Miguel Paz Barahona**
-(San Pedro Sula). Clienta real: Prof. Elisa Nohemy Mejía (directora y docente, 55 años, Android).
-Proyecto final de **Ingeniería de Software II (CEUTEC)** — "Capstone · Tu producto, versión ingeniero" (14 entregables,
+(San Pedro Sula). Clienta real: Prof. Elisa Nohemy Peña (directora y docente, 55 años, Android).
+Proyecto final de **Ingeniería de Software II (CEUTEC)** — "Capstone · Tu producto, versión ingeniero" (18 entregables,
 se califica en sustentación). Autor: Eduardo André Orellana Mejía.
 
 **Feature insignia:** Parte Mensual automático. `final = inicial + ingresos − egresos − traslados`, separado por niñas y varones,
@@ -22,7 +22,7 @@ commits convencionales. ADRs con las secciones exactas "Contexto", "Decisión" y
 - Backend: funciones serverless de Vercel en `/api/*` (Node 22 LTS) — solo adaptadores del borde.
 - Datos/Auth/Storage: Supabase (PostgreSQL + Auth + RLS + Storage para fotos).
 - Tests: Vitest (unit + cobertura lcov), Playwright (E2E). CI: GitHub Actions. Calidad: SonarCloud.
-- Local: Docker Compose con PostgreSQL 16 para probar migraciones.
+- Sin Docker local (ADR-002): las migraciones se prueban en el PostgreSQL efímero del CI y en el proyecto Supabase demo.
 
 ## Reglas no negociables
 1. **Arquitectura en capas (cebolla).** `src/domain` no importa NADA de Supabase, fetch, DOM ni HTTP.
@@ -35,7 +35,7 @@ commits convencionales. ADRs con las secciones exactas "Contexto", "Decisión" y
 4. **Migraciones idempotentes** en `migrations/`: ejecutarlas 2 veces deja el mismo resultado que 1.
    `CREATE ... IF NOT EXISTS`, `CREATE OR REPLACE`, `DROP POLICY IF EXISTS` + `CREATE POLICY`, bloques `DO $$` con chequeo,
    semillas con `ON CONFLICT DO NOTHING`. Se registran en `schema_migrations`. Deben correr en cualquier PostgreSQL
-   (Docker local, Supabase, otro) con `npm run db:migrate` usando solo `DATABASE_URL`. El CI las aplica DOS veces.
+   (el PostgreSQL efímero del CI, Supabase u otro) con `npm run db:migrate` usando solo `DATABASE_URL`. El CI las aplica DOS veces.
 5. **Operaciones idempotentes en la app:** todo registro creado desde el cliente lleva un UUID generado en el cliente
    (`id` o `idempotency_key` con UNIQUE). Reintentos y la cola offline nunca duplican movimientos ni actas.
 6. **Datos de menores:** los datos reales JAMÁS entran al repo, a los seeds, a capturas públicas ni al entorno demo.
@@ -78,7 +78,6 @@ npm run dev            # Vite local
 npm test               # Vitest
 npm run test:cov       # cobertura (lcov para SonarCloud)
 npm run test:e2e       # Playwright
-npm run db:up          # docker compose up -d postgres
 npm run db:migrate     # aplica migrations/ (idempotente) contra DATABASE_URL
 npm run db:seed:demo   # datos ficticios para demo
 npm run db:export      # genera docs/db-export.json
