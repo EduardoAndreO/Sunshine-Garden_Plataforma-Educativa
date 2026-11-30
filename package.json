@@ -13,9 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "test:cov": "vitest run --coverage --passWithNoTests",
-    "db:up": "docker compose up -d postgres",
-    "db:down": "docker compose down"
+    "test:cov": "vitest run --coverage --passWithNoTests"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
