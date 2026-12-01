@@ -19,5 +19,8 @@
     "@vitest/coverage-v8": "^5.1.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }
