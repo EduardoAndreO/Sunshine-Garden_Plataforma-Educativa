@@ -73,7 +73,9 @@ jobs:
           done
 
       - name: Migrar (2.ª corrida, no debe aplicar nada)
-        run: npm run db:migrate | tee salida-2.txt && grep -q 'Listo: 0 aplicadas' salida-2.txt
+        run: |
+          npm run db:migrate | tee salida-2.txt
+          grep -q 'Listo: 0 aplicadas' salida-2.txt
 
       - name: Volcar el esquema (2) y comparar
         run: |
