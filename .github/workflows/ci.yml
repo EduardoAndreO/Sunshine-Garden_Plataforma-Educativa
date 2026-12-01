@@ -1,5 +1,5 @@
-# CI mínimo (F0): instalar dependencias y correr los tests.
-# Se amplía en F1 (migraciones ×2 contra PostgreSQL) y F6 (cobertura, SonarCloud, E2E). Ver §8 del plan.
+# CI: tests unitarios en cada PR y, desde la F1, migraciones ×2 contra un PostgreSQL efímero (ADR-002, §5 del plan).
+# Se amplía en F6 (cobertura, SonarCloud, E2E). Ver §8 del plan.
 name: CI
 
 on:
@@ -26,3 +26,62 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+
+  migraciones:
+    name: Migraciones ×2
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sunshine
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Credenciales de un contenedor desechable que solo vive durante este job; no son secretos.
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/sunshine
+      DATABASE_URL_TEST: postgres://postgres:postgres@localhost:5432/sunshine
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Migrar (1.ª corrida)
+        run: npm run db:migrate
+
+      # pg_dump dentro del contenedor: misma versión que el servidor. Se quitan las líneas \restrict,
+      # que llevan una llave aleatoria distinta en cada volcado.
+      - name: Volcar el esquema (1)
+        run: docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres --schema-only sunshine | grep -Ev '^.(un)?restrict ' > esquema-1.sql
+
+      # Prueba fuerte de idempotencia: reejecutar cada .sql tal cual, sin el control de schema_migrations.
+      - name: Reaplicar cada archivo SQL con psql
+        run: |
+          for f in migrations/[0-9][0-9][0-9][0-9]_*.sql; do
+            echo "→ $f"
+            docker exec -i "${{ job.services.postgres.id }}" psql -U postgres -d sunshine -q -v ON_ERROR_STOP=1 < "$f"
+          done
+
+      - name: Migrar (2.ª corrida, no debe aplicar nada)
+        run: |
+          npm run db:migrate | tee salida-2.txt
+          grep -q 'Listo: 0 aplicadas' salida-2.txt
+
+      - name: Volcar el esquema (2) y comparar
+        run: |
+          docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres --schema-only sunshine | grep -Ev '^.(un)?restrict ' > esquema-2.sql
+          diff -u esquema-1.sql esquema-2.sql
+          echo "Esquema idéntico tras migrar dos veces."
+
+      - name: Tests de integración
+        run: npx vitest run tests/integration
