@@ -44,6 +44,10 @@ describe('crearMovimiento', () => {
     );
   });
 
+  it('crearMovimiento_motivoSoloEspacios_loGuardaComoNull', () => {
+    expect(crearMovimiento(datosValidos({ motivo: '   ' }), HOY).motivo).toBeNull();
+  });
+
   it('crearMovimiento_tipoDesconocido_lanzaErrorEnTipo', () => {
     expect(() => crearMovimiento(datosValidos({ tipo: 'baja' }), HOY)).toThrow(
       expect.objectContaining({ name: 'ErrorValidacion', campo: 'tipo' }),
