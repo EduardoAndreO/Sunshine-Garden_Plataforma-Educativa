@@ -48,7 +48,6 @@ jobs:
       # Credenciales de un contenedor desechable que solo vive durante este job; no son secretos.
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/sunshine
       DATABASE_URL_TEST: postgres://postgres:postgres@localhost:5432/sunshine
-      PG: ${{ job.services.postgres.id }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -63,14 +62,14 @@ jobs:
       # pg_dump dentro del contenedor: misma versión que el servidor. Se quitan las líneas \restrict,
       # que llevan una llave aleatoria distinta en cada volcado.
       - name: Volcar el esquema (1)
-        run: docker exec "$PG" pg_dump -U postgres --schema-only sunshine | grep -Ev '^.(un)?restrict ' > esquema-1.sql
+        run: docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres --schema-only sunshine | grep -Ev '^.(un)?restrict ' > esquema-1.sql
 
       # Prueba fuerte de idempotencia: reejecutar cada .sql tal cual, sin el control de schema_migrations.
       - name: Reaplicar cada archivo SQL con psql
         run: |
           for f in migrations/[0-9][0-9][0-9][0-9]_*.sql; do
             echo "→ $f"
-            docker exec -i "$PG" psql -U postgres -d sunshine -q -v ON_ERROR_STOP=1 < "$f"
+            docker exec -i "${{ job.services.postgres.id }}" psql -U postgres -d sunshine -q -v ON_ERROR_STOP=1 < "$f"
           done
 
       - name: Migrar (2.ª corrida, no debe aplicar nada)
@@ -78,7 +77,7 @@ jobs:
 
       - name: Volcar el esquema (2) y comparar
         run: |
-          docker exec "$PG" pg_dump -U postgres --schema-only sunshine | grep -Ev '^.(un)?restrict ' > esquema-2.sql
+          docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres --schema-only sunshine | grep -Ev '^.(un)?restrict ' > esquema-2.sql
           diff -u esquema-1.sql esquema-2.sql
           echo "Esquema idéntico tras migrar dos veces."
 
