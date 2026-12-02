@@ -1,23 +1,16 @@
 #!/usr/bin/env node
-// npm run db:migrate — aplica migrations/*.sql en orden contra DATABASE_URL (regla 4 de CLAUDE.md).
-// Borde delgado: lee archivos y entorno; la lógica vive en scripts/lib/migrador.js (con tests).
-import { readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+// npm run db:migrate — aplica migrations/*.sql en orden contra DATABASE_URL (regla 4 de CLAUDE.md)
+// y después la semilla base (roles y configuración), que va en todos los entornos.
+// Las semillas demo NO entran aquí: van con npm run db:seed:demo, solo en el entorno demo (regla 6).
+// Borde delgado: lee archivos y entorno; la lógica vive en scripts/lib/ (con tests).
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { aplicarMigraciones, calcularChecksum, filtrarMigraciones } from './lib/migrador.js';
+import { aplicarMigraciones, filtrarMigraciones } from './lib/migrador.js';
+import { aplicarSemillas, filtrarSemillas } from './lib/semillas.js';
+import { leerArchivosSql } from './lib/archivosSql.js';
 
 const CARPETA_MIGRACIONES = fileURLToPath(new URL('../migrations/', import.meta.url));
-
-async function leerArchivos(carpeta) {
-  const nombres = filtrarMigraciones(await readdir(carpeta));
-  return Promise.all(
-    nombres.map(async (nombre) => {
-      const sql = await readFile(join(carpeta, nombre), 'utf8');
-      return { nombre, sql, checksum: calcularChecksum(sql) };
-    }),
-  );
-}
+const CARPETA_SEMILLAS = fileURLToPath(new URL('../migrations/seeds/', import.meta.url));
 
 async function main() {
   const url = process.env.DATABASE_URL;
@@ -26,12 +19,14 @@ async function main() {
     process.exit(1);
   }
 
-  const archivos = await leerArchivos(CARPETA_MIGRACIONES);
+  const migraciones = await leerArchivosSql(CARPETA_MIGRACIONES, filtrarMigraciones);
+  const semillasBase = await leerArchivosSql(CARPETA_SEMILLAS, (n) => filtrarSemillas(n, { incluirDemo: false }));
   const cliente = new pg.Client({ connectionString: url });
   await cliente.connect();
   try {
-    const { aplicadas, omitidas } = await aplicarMigraciones({ cliente, archivos, log: console.log });
+    const { aplicadas, omitidas } = await aplicarMigraciones({ cliente, archivos: migraciones, log: console.log });
     console.log(`Listo: ${aplicadas.length} aplicadas, ${omitidas} ya estaban aplicadas.`);
+    await aplicarSemillas({ cliente, archivos: semillasBase, log: console.log });
   } finally {
     await cliente.end();
   }
