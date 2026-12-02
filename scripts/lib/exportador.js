@@ -55,3 +55,22 @@ export function construirExport({ generadoAt, motor, tablas, columnas, llavesPri
       .sort(porNombre),
   };
 }
+
+// Mínimos del entregable 9 (§2 del plan). Devuelve la lista de lo que falta; vacía = cumple.
+// El CI la corre sobre una base recién migrada y sembrada, así un cambio de esquema que rompa el entregable
+// se detecta en el PR y no el día de la entrega.
+const MINIMOS = Object.freeze({ tablasConPk: 5, llavesForaneas: 2, indices: 1, tablasConDatos: 3, tablasConRls: 2 });
+
+export function verificarMinimos({ tablas }) {
+  const contar = (condicion) => tablas.filter(condicion).length;
+  const sumar = (medir) => tablas.reduce((total, t) => total + medir(t), 0);
+
+  const medidas = [
+    [contar((t) => t.columnas.some((c) => c.pk)), MINIMOS.tablasConPk, 'Se necesitan ≥5 tablas con PK'],
+    [sumar((t) => t.relaciones.length), MINIMOS.llavesForaneas, 'Se necesitan ≥2 llaves foráneas'],
+    [sumar((t) => t.indices.length), MINIMOS.indices, 'Se necesita ≥1 índice'],
+    [contar((t) => t.filas > 0), MINIMOS.tablasConDatos, 'Se necesitan ≥3 tablas con datos'],
+    [contar((t) => t.rls), MINIMOS.tablasConRls, 'Se necesitan ≥2 tablas con RLS'],
+  ];
+  return medidas.filter(([hay, minimo]) => hay < minimo).map(([hay, , texto]) => `${texto} y hay ${hay}.`);
+}

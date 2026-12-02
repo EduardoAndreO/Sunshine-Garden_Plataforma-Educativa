@@ -5,7 +5,7 @@
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { construirExport } from './lib/exportador.js';
+import { construirExport, verificarMinimos } from './lib/exportador.js';
 
 const ARCHIVO_SALIDA = fileURLToPath(new URL('../docs/db-export.json', import.meta.url));
 
@@ -91,6 +91,10 @@ async function main() {
 
     await writeFile(ARCHIVO_SALIDA, `${JSON.stringify(exportado, null, 2)}\n`, 'utf8');
     console.log(`Listo: ${exportado.tablas.length} tablas en docs/db-export.json`);
+
+    const faltantes = verificarMinimos(exportado);
+    for (const faltante of faltantes) console.error(`No cumple el entregable 9: ${faltante}`);
+    if (faltantes.length > 0) process.exitCode = 1;
   } finally {
     await cliente.end();
   }
