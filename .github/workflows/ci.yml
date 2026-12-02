@@ -83,5 +83,26 @@ jobs:
           diff -u esquema-1.sql esquema-2.sql
           echo "Esquema idéntico tras migrar dos veces."
 
+      # Semillas demo ×2: la segunda corrida no debe cambiar ningún conteo (ids fijos + ON CONFLICT DO NOTHING).
+      # Sin DEMO_PASSWORD: en el PostgreSQL puro las usuarias demo se crean sin contraseña.
+      - name: Sembrar datos demo dos veces y comparar conteos
+        run: |
+          contar() {
+            docker exec "${{ job.services.postgres.id }}" psql -U postgres -d sunshine -At -c \
+              "SELECT string_agg(t || '=' || n, ' ' ORDER BY t) FROM (
+                 SELECT 'alumnos' t, count(*) n FROM alumnos UNION ALL SELECT 'movimientos', count(*) FROM movimientos
+                 UNION ALL SELECT 'perfiles', count(*) FROM perfiles UNION ALL SELECT 'configuracion', count(*) FROM configuracion
+                 UNION ALL SELECT 'auditoria', count(*) FROM auditoria) x"
+          }
+          npm run db:seed:demo
+          contar | tee conteo-1.txt
+          npm run db:seed:demo
+          contar | tee conteo-2.txt
+          diff conteo-1.txt conteo-2.txt
+
+      # Genera docs/db-export.json y falla si no cumple los mínimos del entregable 9.
+      - name: Exportar el modelo de datos y verificar mínimos
+        run: npm run db:export
+
       - name: Tests de integración
         run: npx vitest run tests/integration
