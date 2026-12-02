@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage --passWithNoTests",
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
-    "db:seed:demo": "node --env-file-if-exists=.env scripts/seed.mjs"
+    "db:seed:demo": "node --env-file-if-exists=.env scripts/seed.mjs",
+    "db:export": "node --env-file-if-exists=.env scripts/db-export.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
