@@ -52,12 +52,12 @@ Monolito modular con capas limpias (cebolla). Las dependencias apuntan siempre h
 ## Stack
 
 Vite (multi-página) + JavaScript con ES modules, sin framework · funciones serverless de Vercel en `/api` ·
-Supabase (PostgreSQL + Auth + RLS + Storage) · Vitest y Playwright · GitHub Actions · Docker Compose con
-PostgreSQL 16 para probar migraciones.
+Supabase (PostgreSQL + Auth + RLS + Storage) · Vitest y Playwright · GitHub Actions (las migraciones se prueban
+dos veces en un PostgreSQL 16 efímero del CI; sin Docker local, ver ADR-002).
 
 ## Cómo correrlo
 
-Requisitos: Node.js 22.12 o superior y, para la base local, Docker.
+Requisitos: Node.js 22.12 o superior y, para la base, la cadena de conexión de un PostgreSQL (Supabase u otro).
 
 ```bash
 npm install
@@ -66,12 +66,17 @@ npm test             # tests con Vitest
 npm run test:cov     # cobertura (lcov)
 ```
 
-Base de datos local (las migraciones llegan en la fase F1):
+Base de datos (detalle en [`migrations/README.md`](migrations/README.md)):
 
 ```bash
-cp .env.example .env # completá los valores; .env nunca se sube
-npm run db:up        # PostgreSQL 16 en Docker
+cp .env.example .env   # completá DATABASE_URL; .env nunca se sube
+npm run db:migrate     # migraciones 0000–0008 (idempotentes) + roles y configuración
+npm run db:seed:demo   # SOLO en el proyecto demo: usuarias demo y datos ficticios
+npm run db:export      # genera docs/db-export.json (esquema y conteos, sin datos)
 ```
+
+Las usuarias demo son `admin@demo.sunshine.test` y `editora@demo.sunshine.test`. Su contraseña no está en el repo:
+sale de `DEMO_PASSWORD` al sembrar y se entrega aparte para el recorrido guiado.
 
 ## Estructura
 
