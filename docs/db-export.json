@@ -1,0 +1,1123 @@
+{
+  "generado_at": "2026-12-02T00:20:09.195Z",
+  "motor": "PostgreSQL 16.15",
+  "tablas": [
+    {
+      "nombre": "actas",
+      "filas": 1,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "tipo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "contenido",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "actas_pkey",
+          "definicion": "CREATE UNIQUE INDEX actas_pkey ON public.actas USING btree (id)"
+        }
+      ],
+      "relaciones": [
+        {
+          "columna": "creado_por",
+          "tabla_referida": "perfiles",
+          "columna_referida": "id"
+        }
+      ],
+      "politicas_rls": [
+        {
+          "nombre": "actas_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "actas_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "actas_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "actas_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "alumno_encargado",
+      "filas": 7,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "alumno_id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "encargado_id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "parentesco",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "alumno_encargado_encargado_idx",
+          "definicion": "CREATE INDEX alumno_encargado_encargado_idx ON public.alumno_encargado USING btree (encargado_id)"
+        },
+        {
+          "nombre": "alumno_encargado_pkey",
+          "definicion": "CREATE UNIQUE INDEX alumno_encargado_pkey ON public.alumno_encargado USING btree (alumno_id, encargado_id)"
+        }
+      ],
+      "relaciones": [
+        {
+          "columna": "alumno_id",
+          "tabla_referida": "alumnos",
+          "columna_referida": "id"
+        },
+        {
+          "columna": "encargado_id",
+          "tabla_referida": "encargados",
+          "columna_referida": "id"
+        }
+      ],
+      "politicas_rls": [
+        {
+          "nombre": "alumno_encargado_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "alumno_encargado_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "alumno_encargado_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "alumno_encargado_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "alumnos",
+      "filas": 13,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "dni",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "nombre_completo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "sexo",
+          "tipo": "character",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha_nacimiento",
+          "tipo": "date",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "grado",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "activo",
+          "tipo": "boolean",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "alumnos_activo_sexo_idx",
+          "definicion": "CREATE INDEX alumnos_activo_sexo_idx ON public.alumnos USING btree (activo, sexo)"
+        },
+        {
+          "nombre": "alumnos_dni_key",
+          "definicion": "CREATE UNIQUE INDEX alumnos_dni_key ON public.alumnos USING btree (dni)"
+        },
+        {
+          "nombre": "alumnos_nombre_trgm_idx",
+          "definicion": "CREATE INDEX alumnos_nombre_trgm_idx ON public.alumnos USING gin (lower(nombre_completo) gin_trgm_ops)"
+        },
+        {
+          "nombre": "alumnos_pkey",
+          "definicion": "CREATE UNIQUE INDEX alumnos_pkey ON public.alumnos USING btree (id)"
+        }
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        {
+          "nombre": "alumnos_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "alumnos_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "alumnos_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "alumnos_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "asistencia_docente",
+      "filas": 2,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "perfil_id",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "hora_entrada",
+          "tipo": "time without time zone",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "hora_salida",
+          "tipo": "time without time zone",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "asistencia_docente_perfil_id_fecha_key",
+          "definicion": "CREATE UNIQUE INDEX asistencia_docente_perfil_id_fecha_key ON public.asistencia_docente USING btree (perfil_id, fecha)"
+        },
+        {
+          "nombre": "asistencia_docente_pkey",
+          "definicion": "CREATE UNIQUE INDEX asistencia_docente_pkey ON public.asistencia_docente USING btree (id)"
+        }
+      ],
+      "relaciones": [
+        {
+          "columna": "perfil_id",
+          "tabla_referida": "perfiles",
+          "columna_referida": "id"
+        }
+      ],
+      "politicas_rls": [
+        {
+          "nombre": "asistencia_docente_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "asistencia_docente_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "asistencia_docente_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "asistencia_docente_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "auditoria",
+      "filas": 52,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "tabla",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "operacion",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "registro_id",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "antes",
+          "tipo": "jsonb",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "despues",
+          "tipo": "jsonb",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "usuario_id",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "auditoria_pkey",
+          "definicion": "CREATE UNIQUE INDEX auditoria_pkey ON public.auditoria USING btree (id)"
+        },
+        {
+          "nombre": "auditoria_tabla_fecha_idx",
+          "definicion": "CREATE INDEX auditoria_tabla_fecha_idx ON public.auditoria USING btree (tabla, creado_en)"
+        }
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        {
+          "nombre": "auditoria_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "bien_historial",
+      "filas": 2,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "bien_id",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "estado_anterior",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "estado_nuevo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "motivo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "registrado_por",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "bien_historial_bien_idx",
+          "definicion": "CREATE INDEX bien_historial_bien_idx ON public.bien_historial USING btree (bien_id)"
+        },
+        {
+          "nombre": "bien_historial_pkey",
+          "definicion": "CREATE UNIQUE INDEX bien_historial_pkey ON public.bien_historial USING btree (id)"
+        }
+      ],
+      "relaciones": [
+        {
+          "columna": "bien_id",
+          "tabla_referida": "bienes",
+          "columna_referida": "id"
+        },
+        {
+          "columna": "registrado_por",
+          "tabla_referida": "perfiles",
+          "columna_referida": "id"
+        }
+      ],
+      "politicas_rls": [
+        {
+          "nombre": "bien_historial_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "bien_historial_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "bien_historial_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "bien_historial_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "bienes",
+      "filas": 6,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "codigo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "descripcion",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "estado",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "bienes_codigo_key",
+          "definicion": "CREATE UNIQUE INDEX bienes_codigo_key ON public.bienes USING btree (codigo)"
+        },
+        {
+          "nombre": "bienes_pkey",
+          "definicion": "CREATE UNIQUE INDEX bienes_pkey ON public.bienes USING btree (id)"
+        }
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        {
+          "nombre": "bienes_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "bienes_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "bienes_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "bienes_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "cargos_gobierno",
+      "filas": 3,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "anio",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "cargo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "alumno_id",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "cargos_gobierno_anio_cargo_key",
+          "definicion": "CREATE UNIQUE INDEX cargos_gobierno_anio_cargo_key ON public.cargos_gobierno USING btree (anio, cargo)"
+        },
+        {
+          "nombre": "cargos_gobierno_pkey",
+          "definicion": "CREATE UNIQUE INDEX cargos_gobierno_pkey ON public.cargos_gobierno USING btree (id)"
+        }
+      ],
+      "relaciones": [
+        {
+          "columna": "alumno_id",
+          "tabla_referida": "alumnos",
+          "columna_referida": "id"
+        }
+      ],
+      "politicas_rls": [
+        {
+          "nombre": "cargos_gobierno_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "cargos_gobierno_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "cargos_gobierno_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "cargos_gobierno_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "configuracion",
+      "filas": 7,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "clave",
+          "tipo": "text",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "valor",
+          "tipo": "jsonb",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "descripcion",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "actualizado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "configuracion_pkey",
+          "definicion": "CREATE UNIQUE INDEX configuracion_pkey ON public.configuracion USING btree (clave)"
+        }
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        {
+          "nombre": "configuracion_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "configuracion_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "configuracion_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "configuracion_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "encargados",
+      "filas": 6,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre_completo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "dni",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "telefono",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "profesion",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "direccion",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "encargados_dni_key",
+          "definicion": "CREATE UNIQUE INDEX encargados_dni_key ON public.encargados USING btree (dni)"
+        },
+        {
+          "nombre": "encargados_pkey",
+          "definicion": "CREATE UNIQUE INDEX encargados_pkey ON public.encargados USING btree (id)"
+        }
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        {
+          "nombre": "encargados_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "encargados_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "encargados_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "encargados_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "eventos",
+      "filas": 0,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "tipo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "payload",
+          "tipo": "jsonb",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "estado",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "intentos",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ultimo_error",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "procesado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "eventos_estado_creado_idx",
+          "definicion": "CREATE INDEX eventos_estado_creado_idx ON public.eventos USING btree (estado, creado_en)"
+        },
+        {
+          "nombre": "eventos_pkey",
+          "definicion": "CREATE UNIQUE INDEX eventos_pkey ON public.eventos USING btree (id)"
+        }
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        {
+          "nombre": "eventos_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "eventos_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "movimientos",
+      "filas": 2,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "alumno_id",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "tipo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "motivo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_por",
+          "tipo": "uuid",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "movimientos_alumno_idx",
+          "definicion": "CREATE INDEX movimientos_alumno_idx ON public.movimientos USING btree (alumno_id)"
+        },
+        {
+          "nombre": "movimientos_fecha_idx",
+          "definicion": "CREATE INDEX movimientos_fecha_idx ON public.movimientos USING btree (fecha)"
+        },
+        {
+          "nombre": "movimientos_pkey",
+          "definicion": "CREATE UNIQUE INDEX movimientos_pkey ON public.movimientos USING btree (id)"
+        }
+      ],
+      "relaciones": [
+        {
+          "columna": "alumno_id",
+          "tabla_referida": "alumnos",
+          "columna_referida": "id"
+        },
+        {
+          "columna": "creado_por",
+          "tabla_referida": "perfiles",
+          "columna_referida": "id"
+        }
+      ],
+      "politicas_rls": [
+        {
+          "nombre": "movimientos_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "movimientos_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "movimientos_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "movimientos_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "partes_mensuales",
+      "filas": 1,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "anio",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "mes",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "inicial_f",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "inicial_m",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ingresos_f",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ingresos_m",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "egresos_f",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "egresos_m",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "traslados_f",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "traslados_m",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "final_f",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "final_m",
+          "tipo": "integer",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "cerrado",
+          "tipo": "boolean",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "cerrado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "partes_mensuales_anio_mes_key",
+          "definicion": "CREATE UNIQUE INDEX partes_mensuales_anio_mes_key ON public.partes_mensuales USING btree (anio, mes)"
+        },
+        {
+          "nombre": "partes_mensuales_pkey",
+          "definicion": "CREATE UNIQUE INDEX partes_mensuales_pkey ON public.partes_mensuales USING btree (id)"
+        }
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        {
+          "nombre": "partes_mensuales_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "partes_mensuales_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "partes_mensuales_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "partes_mensuales_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    },
+    {
+      "nombre": "perfiles",
+      "filas": 2,
+      "rls": true,
+      "columnas": [
+        {
+          "nombre": "id",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre_completo",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "rol",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "activo",
+          "tipo": "boolean",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "creado_en",
+          "tipo": "timestamp with time zone",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        {
+          "nombre": "perfiles_pkey",
+          "definicion": "CREATE UNIQUE INDEX perfiles_pkey ON public.perfiles USING btree (id)"
+        }
+      ],
+      "relaciones": [
+        {
+          "columna": "id",
+          "tabla_referida": "auth.users",
+          "columna_referida": "id"
+        }
+      ],
+      "politicas_rls": [
+        {
+          "nombre": "perfiles_alta",
+          "operacion": "INSERT"
+        },
+        {
+          "nombre": "perfiles_baja",
+          "operacion": "DELETE"
+        },
+        {
+          "nombre": "perfiles_cambio",
+          "operacion": "UPDATE"
+        },
+        {
+          "nombre": "perfiles_lectura",
+          "operacion": "SELECT"
+        }
+      ]
+    }
+  ]
+}
