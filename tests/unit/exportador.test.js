@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { construirExport } from '../../scripts/lib/exportador.js';
+import { construirExport, verificarMinimos } from '../../scripts/lib/exportador.js';
 
 // Filas como las devuelven las consultas al catálogo de PostgreSQL (scripts/db-export.mjs).
 const catalogo = () => ({
@@ -94,5 +94,53 @@ describe('construirExport', () => {
     delete datos.conteos.movimientos;
 
     expect(construirExport(datos).tablas[1].filas).toBe(0);
+  });
+});
+
+describe('verificarMinimos', () => {
+  const tabla = (nombre, { pk = true, filas = 1, fk = 0, indices = 1, rls = true } = {}) => ({
+    nombre,
+    filas,
+    rls,
+    columnas: [{ nombre: 'id', tipo: 'uuid', pk, nulo: false }],
+    indices: Array.from({ length: indices }, (_, i) => ({ nombre: `${nombre}_${i}`, definicion: '' })),
+    relaciones: Array.from({ length: fk }, () => ({ columna: 'x', tabla_referida: 'y', columna_referida: 'id' })),
+    politicas_rls: [],
+  });
+  const exportValido = () => ({
+    tablas: [tabla('a', { fk: 1 }), tabla('b', { fk: 1 }), tabla('c'), tabla('d'), tabla('e')],
+  });
+
+  it('verificarMinimos_exportQueCumple_sinFaltantes', () => {
+    expect(verificarMinimos(exportValido())).toEqual([]);
+  });
+
+  it('verificarMinimos_cuatroTablasConPk_loReporta', () => {
+    const exportado = exportValido();
+    exportado.tablas[4] = tabla('e', { pk: false });
+
+    expect(verificarMinimos(exportado)).toEqual(['Se necesitan ≥5 tablas con PK y hay 4.']);
+  });
+
+  it('verificarMinimos_unaSolaFk_loReporta', () => {
+    const exportado = exportValido();
+    exportado.tablas[1] = tabla('b');
+
+    expect(verificarMinimos(exportado)).toEqual(['Se necesitan ≥2 llaves foráneas y hay 1.']);
+  });
+
+  it('verificarMinimos_dosTablasConDatos_loReporta', () => {
+    const exportado = { tablas: exportValido().tablas.map((t, i) => ({ ...t, filas: i < 2 ? 5 : 0 })) };
+
+    expect(verificarMinimos(exportado)).toEqual(['Se necesitan ≥3 tablas con datos y hay 2.']);
+  });
+
+  it('verificarMinimos_sinIndicesNiRls_reportaAmbos', () => {
+    const exportado = { tablas: exportValido().tablas.map((t) => ({ ...t, indices: [], rls: false })) };
+
+    expect(verificarMinimos(exportado)).toEqual([
+      'Se necesita ≥1 índice y hay 0.',
+      'Se necesitan ≥2 tablas con RLS y hay 0.',
+    ]);
   });
 });
