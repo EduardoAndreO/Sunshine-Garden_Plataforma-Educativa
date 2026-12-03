@@ -7,28 +7,31 @@ import { TIPOS_MOVIMIENTO } from './movimiento.js';
 const contar = (movimientos, tipo, sexo) =>
   movimientos.filter((m) => m.tipo === tipo && m.sexo === sexo).length;
 
-export function calcularParteMensual({ inicial, movimientos }) {
-  for (const movimiento of movimientos) {
-    if (!TIPOS_MOVIMIENTO.includes(movimiento.tipo)) {
-      throw new ErrorValidacion('tipo', `El tipo debe ser ${TIPOS_MOVIMIENTO.join(', ')}.`);
-    }
+function validarTipos(movimientos) {
+  const desconocido = movimientos.find((m) => !TIPOS_MOVIMIENTO.includes(m.tipo));
+  if (desconocido) {
+    throw new ErrorValidacion('tipo', `El tipo debe ser ${TIPOS_MOVIMIENTO.join(', ')}.`);
   }
+}
 
-  const finalF =
-    inicial.F +
-    contar(movimientos, 'ingreso', 'F') -
-    contar(movimientos, 'egreso', 'F') -
-    contar(movimientos, 'traslado', 'F');
-  const finalM =
-    inicial.M +
-    contar(movimientos, 'ingreso', 'M') -
-    contar(movimientos, 'egreso', 'M') -
-    contar(movimientos, 'traslado', 'M');
+export function calcularFinalPorSexo(inicialDelSexo, movimientos, sexo) {
+  const final =
+    inicialDelSexo +
+    contar(movimientos, 'ingreso', sexo) -
+    contar(movimientos, 'egreso', sexo) -
+    contar(movimientos, 'traslado', sexo);
 
   // Un final negativo significa que se registró una baja de más: el parte no puede cerrarse así.
-  if (finalF < 0 || finalM < 0) {
-    throw new ErrorValidacion('movimientos', 'El final del mes no puede ser negativo.');
-  }
+  if (final < 0) throw new ErrorValidacion('movimientos', 'El final del mes no puede ser negativo.');
+  return final;
+}
 
-  return { final: { F: finalF, M: finalM }, total: { final: finalF + finalM } };
+export function calcularParteMensual({ inicial, movimientos }) {
+  validarTipos(movimientos);
+
+  const final = {
+    F: calcularFinalPorSexo(inicial.F, movimientos, 'F'),
+    M: calcularFinalPorSexo(inicial.M, movimientos, 'M'),
+  };
+  return { final, total: { final: final.F + final.M } };
 }
