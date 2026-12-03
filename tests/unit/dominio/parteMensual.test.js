@@ -27,4 +27,30 @@ describe('calcularParteMensual', () => {
     expect(parte.final.F).toBe(11);
     expect(parte.final.M).toBe(12);
   });
+
+  it('calcularParteMensual_egresoDeUnVaron_restaSoloAM', () => {
+    // Arrange: mismo inicial { F: 10, M: 12 } y un movimiento { tipo: 'egreso', sexo: 'M' }
+    const inicial = { F: 10, M: 12 };
+    const movimientos = [{ tipo: 'egreso', sexo: 'M' }];
+
+    // Act
+    const parte = calcularParteMensual({ inicial, movimientos });
+
+    // Assert: final F = 10 (sin cambio) y final M = 11
+    expect(parte.final.F).toBe(10);
+    expect(parte.final.M).toBe(11);
+  });
+
+  it('calcularParteMensual_trasladoDeUnaNina_restaSoloAF', () => {
+    // Arrange: mismo inicial { F: 10, M: 12 } y un movimiento { tipo: 'traslado', sexo: 'F' }
+    const inicial = { F: 10, M: 12 };
+    const movimientos = [{ tipo: 'traslado', sexo: 'F' }];
+
+    // Act
+    const parte = calcularParteMensual({ inicial, movimientos });
+
+    // Assert: final F = 9 y final M = 12 (sin cambio)
+    expect(parte.final.F).toBe(9);
+    expect(parte.final.M).toBe(12);
+  });
 });
