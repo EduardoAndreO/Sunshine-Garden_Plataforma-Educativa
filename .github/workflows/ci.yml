@@ -95,7 +95,9 @@ jobs:
       - name: Levantar base, migraciones ×2, semillas y sitio
         run: docker compose up --build -d --wait web
       - name: Verificar que la 2.ª migración no aplicó nada
-        run: docker compose logs migrar | grep -q 'Listo: 0 aplicadas'
+        # Bloque `|`: un escalar plano con "Listo: 0" rompe el YAML (": " se lee como clave).
+        run: |
+          docker compose logs migrar | grep -q 'Listo: 0 aplicadas'
       - name: Verificar el sitio
         run: curl -fs http://localhost:8080/api/health
       - if: always()
