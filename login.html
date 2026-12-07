@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión · Sunshine Garden</title>
+    <meta name="description" content="Entrá a Sunshine Garden con tu correo y contraseña para registrar movimientos y generar el Parte Mensual del jardín." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#2e7d32" />
+    <meta name="verificacion" content="LEARN-CAP-A932044F" />
+    <link rel="canonical" href="__SITIO_URL__/login" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_HN" />
+    <meta property="og:site_name" content="Sunshine Garden" />
+    <meta property="og:title" content="Iniciar sesión · Sunshine Garden" />
+    <meta property="og:description" content="Entrá a Sunshine Garden con tu correo y contraseña para registrar movimientos y generar el Parte Mensual del jardín." />
+    <meta property="og:url" content="__SITIO_URL__/login" />
+    <meta property="og:image" content="__SITIO_URL__/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Un sol amarillo sobre el pasto verde del jardín" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script type="module" src="/src/ui/pages/login.js"></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <img src="/icons/icon-192.png" alt="" width="40" height="40" />
+      <a href="/">Sunshine Garden</a>
+    </header>
+    <main>
+      <h1>Iniciar sesión</h1>
+      <form id="form-login" method="post" action="/login" novalidate>
+        <label>
+          Correo electrónico
+          <input name="correo" type="email" autocomplete="username" inputmode="email" required />
+        </label>
+        <label>
+          Contraseña
+          <input name="clave" type="password" autocomplete="current-password" minlength="6" required />
+        </label>
+        <p id="mensaje-login" class="mensaje-error" role="alert" aria-live="polite"></p>
+        <button class="boton" type="submit">Entrar</button>
+      </form>
+      <p><a href="/">Volver al inicio</a></p>
+    </main>
+  </body>
+</html>
