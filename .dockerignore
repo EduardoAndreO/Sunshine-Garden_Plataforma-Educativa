@@ -1,0 +1,14 @@
+# Nada de secretos ni datos privados dentro de la imagen (regla 6).
+.env
+.env.*
+!.env.example
+_contexto/
+_audio_clases/
+.git/
+node_modules/
+dist/
+coverage/
+.vercel/
+playwright-report/
+test-results/
+docs/
