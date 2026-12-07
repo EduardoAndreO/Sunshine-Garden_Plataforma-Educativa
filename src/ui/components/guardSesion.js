@@ -11,6 +11,6 @@ export async function exigirSesion({ auth, redirigir, rutaActual }) {
 // Solo se aceptan rutas internas ("/admin"), nunca "//otro-sitio" ni "https://...": evita redirecciones abiertas.
 export function destinoSeguro(siguiente, porDefecto = '/admin') {
   if (typeof siguiente !== 'string') return porDefecto;
-  if (!siguiente.startsWith('/') || siguiente.startsWith('//') || siguiente.includes('\')) return porDefecto;
+  if (!siguiente.startsWith('/') || siguiente.startsWith('//') || siguiente.includes('\\'))return porDefecto;
   return siguiente;
 }
