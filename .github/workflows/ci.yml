@@ -61,6 +61,32 @@ jobs:
           curl -s http://localhost:8080/verificacion.txt | grep -q 'LEARN-CAP-A932044F'
           echo "La imagen responde con healthcheck, 404 propio, HSTS y código de verificación."
 
+  e2e:
+    name: E2E con Playwright
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Contra el contenedor (mismas cabeceras y 404 real que Vercel), no contra `vite preview`.
+      - name: Levantar el sitio en Docker
+        run: |
+          docker build -t sunshine-garden:e2e .
+          docker run -d -p 8080:8080 sunshine-garden:e2e
+          for i in $(seq 1 20); do curl -fs http://localhost:8080/api/health && break; sleep 1; done
+      - run: npm run test:e2e
+        env:
+          BASE_URL: http://localhost:8080
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-e2e
+          path: test-results/
+
   compose:
     name: Docker Compose (clonar → migrar → funciona)
     runs-on: ubuntu-latest
