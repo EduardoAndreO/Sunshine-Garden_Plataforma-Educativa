@@ -24,7 +24,7 @@ export class ErrorMigracion extends Error {
 // El checksum ignora CRLF/LF y el BOM: el mismo archivo editado en Windows y aplicado en Linux (CI)
 // no debe parecer "alterado".
 export function calcularChecksum(sql) {
-  const normalizado = sql.replace(/^﻿/, '').replace(/\r\n/g, '\n');
+  const normalizado = sql.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
   return createHash('sha256').update(normalizado).digest('hex');
 }
 

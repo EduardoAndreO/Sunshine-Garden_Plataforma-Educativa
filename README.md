@@ -64,6 +64,15 @@ npm install
 npm run dev          # servidor local de Vite
 npm test             # tests con Vitest
 npm run test:cov     # cobertura (lcov)
+npm run lint         # ESLint
+npm run test:e2e     # Playwright (levanta vite preview; con BASE_URL prueba un deploy)
+```
+
+Con Docker ([ADR-004](docs/adr/ADR-004-docker-basico.md)), sin instalar Node ni PostgreSQL:
+
+```bash
+docker compose up --build   # PostgreSQL 16 + migraciones ×2 + datos ficticios + sitio en http://localhost:8080
+docker compose down -v      # apaga y borra la base de prueba
 ```
 
 Base de datos (detalle en [`migrations/README.md`](migrations/README.md)):
