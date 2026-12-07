@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "@vercel/functions": "^3.12.1",
     "pg": "^8.23.1"
   }
 }
