@@ -1,0 +1,5 @@
+# El portal privado y la API no se indexan; la portada sí.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
