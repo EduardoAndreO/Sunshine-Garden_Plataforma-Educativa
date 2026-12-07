@@ -1,14 +1,17 @@
 // Service worker de Sunshine Garden (entregable 10).
 // Estrategia principal: network-first. Los datos del jardín cambian y deben verse frescos; la caché solo
 // sirve cuando no hay red. Los estáticos con nombre fijo se precachean al instalar.
-// Frontera offline: sin red se ven las páginas ya visitadas y offline.html; nada se escribe sin red todavía
+// Frontera offline: sin red se ven las páginas ya visitadas y la página offline; nada se escribe sin red todavía
 // (la cola offline idempotente llega con ADR-003).
 const CACHE = 'sunshine-garden-v1';
+// Sin .html: Vercel (cleanUrls) responde /offline.html con un 308 y una respuesta redirigida no sirve
+// para una navegación, así que el respaldo offline fallaba en producción.
+const PAGINA_OFFLINE = '/offline';
 
 const PRECACHE = [
   '/',
   '/login',
-  '/offline.html',
+  PAGINA_OFFLINE,
   '/css/app.css',
   '/manifest.webmanifest',
   '/favicon.ico',
@@ -50,7 +53,7 @@ async function primeroLaRed(peticion) {
   } catch {
     const guardada = await cache.match(peticion, { ignoreSearch: true });
     if (guardada) return guardada;
-    if (peticion.mode === 'navigate') return cache.match('/offline.html');
+    if (peticion.mode === 'navigate') return cache.match(PAGINA_OFFLINE);
     return Response.error();
   }
 }
@@ -73,7 +76,7 @@ self.addEventListener('fetch', (evento) => {
   if (request.method !== 'GET' || !esMismoOrigen(url)) return;
   if (esPrivado(url)) {
     if (request.mode === 'navigate') {
-      evento.respondWith(fetch(request).catch(() => caches.match('/offline.html')));
+      evento.respondWith(fetch(request).catch(() => caches.match(PAGINA_OFFLINE)));
     }
     return;
   }
