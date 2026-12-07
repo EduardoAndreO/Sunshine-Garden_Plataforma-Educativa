@@ -1,5 +1,6 @@
-# CI: tests unitarios en cada PR y, desde la F1, migraciones ×2 contra un PostgreSQL efímero (ADR-002, §5 del plan).
-# Se amplía en F6 (cobertura, SonarCloud, E2E). Ver §8 del plan.
+# CI en cada PR y en main: lint → tests + cobertura → SonarCloud → build; migraciones ×2 contra un PostgreSQL
+# efímero (ADR-002); imagen Docker construida y probada (ADR-004). El despliegue lo hace Vercel al mergear a main
+# (preview en cada PR). Ver §8 del plan. Principio 10: automatizá lo repetitivo.
 name: CI
 
 on:
@@ -16,18 +17,63 @@ concurrency:
 
 jobs:
   test:
-    name: Tests
+    name: Lint, tests, cobertura y build
     runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # SonarCloud necesita el historial para atribuir el código nuevo
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm run lint
+      - name: Tests unitarios con cobertura (lcov)
+        run: npm run test:cov
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cobertura
+          path: coverage/lcov.info
+      # Solo si el repo tiene el secreto SONAR_TOKEN (los PR desde forks no lo reciben).
+      - name: Análisis de SonarCloud
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@v6
       # Mismo build que corre Vercel: si no compila aquí, no se despliega roto.
       - run: npm run build
+
+  docker:
+    name: Imagen Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construir la imagen
+        run: docker build -t sunshine-garden:ci .
+      - name: Arrancar y probar healthcheck, 404 y cabeceras
+        run: |
+          docker run -d --name web -p 8080:8080 sunshine-garden:ci
+          for i in $(seq 1 20); do curl -fs http://localhost:8080/api/health && break; sleep 1; done
+          curl -fs http://localhost:8080/api/health | grep -q '"ok":true'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/no-existe)" = 404
+          curl -sI http://localhost:8080/ | grep -qi '^strict-transport-security'
+          curl -s http://localhost:8080/verificacion.txt | grep -q 'LEARN-CAP-A932044F'
+          echo "La imagen responde con healthcheck, 404 propio, HSTS y código de verificación."
+
+  compose:
+    name: Docker Compose (clonar → migrar → funciona)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Levantar base, migraciones ×2, semillas y sitio
+        run: docker compose up --build -d --wait web
+      - name: Verificar que la 2.ª migración no aplicó nada
+        run: docker compose logs migrar | grep -q 'Listo: 0 aplicadas'
+      - name: Verificar el sitio
+        run: curl -fs http://localhost:8080/api/health
+      - if: always()
+        run: docker compose down -v
 
   migraciones:
     name: Migraciones ×2
