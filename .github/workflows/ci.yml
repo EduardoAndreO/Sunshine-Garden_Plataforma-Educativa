@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Mismo build que corre Vercel: si no compila aquí, no se despliega roto.
+      - run: npm run build
 
   migraciones:
     name: Migraciones ×2
