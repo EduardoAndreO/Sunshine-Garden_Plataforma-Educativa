@@ -1,6 +1,6 @@
 {
-  "generado_at": "2026-12-02T00:20:09.195Z",
-  "motor": "PostgreSQL 16.15",
+  "generado_at": "2026-12-08T16:29:53.534Z",
+  "motor": "PostgreSQL 17.12",
   "tablas": [
     {
       "nombre": "actas",
