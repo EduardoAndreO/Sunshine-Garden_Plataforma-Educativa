@@ -1,12 +1,12 @@
 # docker compose up --build → PostgreSQL 16 limpio + migraciones ×2 + semillas demo + sitio en http://localhost:8080
 # Es la prueba "clonar → migrar → funciona" en una sola orden (ADR-004). Solo datos ficticios.
-# Las credenciales son de un contenedor local desechable, no son secretos.
+# La base no publica puertos y es desechable: entra sin contraseña (trust), así no hay credenciales en el repo.
 services:
   db:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
       POSTGRES_DB: sunshine
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
@@ -21,7 +21,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://postgres:postgres@db:5432/sunshine
+      DATABASE_URL: postgres://postgres@db:5432/sunshine
     # Migrar dos veces demuestra la idempotencia: la 2.ª corrida aplica 0 archivos.
     command: sh -c "npm run db:migrate && npm run db:migrate && npm run db:seed:demo"
 

@@ -2,10 +2,10 @@
 // Solo corre con SUPABASE_URL_TEST y SUPABASE_SERVICE_KEY_TEST del proyecto DEMO (nunca producción):
 // la llave de servicio salta la RLS para poder preparar y limpiar datos. Sin esas variables se omite.
 // Usa ids reservados (prefijos aa…/bb…) que no chocan con las semillas y los borra antes de cada test.
-import { describe } from 'vitest';
+import { describe, it, beforeEach } from 'vitest';
 import { createClient } from '@supabase/supabase-js';
-import { probarContratoAlumnosRepo, alumnoDePrueba } from '../contratos/alumnosRepo.contrato.js';
-import { probarContratoMovimientosRepo, ALUMNO_DEL_CONTRATO } from '../contratos/movimientosRepo.contrato.js';
+import { casosContratoAlumnosRepo, sembrarAlumnosDelContrato, alumnoDePrueba } from '../contratos/alumnosRepo.contrato.js';
+import { casosContratoMovimientosRepo, ALUMNO_DEL_CONTRATO } from '../contratos/movimientosRepo.contrato.js';
 import { crearAlumnosSupabase } from '../../src/infrastructure/repos/alumnosSupabase.js';
 import { crearMovimientosSupabase } from '../../src/infrastructure/repos/movimientosSupabase.js';
 
@@ -26,14 +26,27 @@ describe.skipIf(!URL || !LLAVE)('repos Supabase contra el proyecto demo', () => 
     await borrarRango('alumnos', PREFIJO_ALUMNOS);
   }
 
-  probarContratoAlumnosRepo('Supabase', async () => {
-    await limpiar();
-    return crearAlumnosSupabase(cliente);
+  describe('contrato AlumnosRepo · Supabase', () => {
+    let repo;
+
+    beforeEach(async () => {
+      await limpiar();
+      repo = crearAlumnosSupabase(cliente);
+      await sembrarAlumnosDelContrato(repo);
+    });
+
+    for (const [nombre, caso] of Object.entries(casosContratoAlumnosRepo)) it(nombre, () => caso(repo));
   });
 
-  probarContratoMovimientosRepo('Supabase', async () => {
-    await limpiar();
-    await crearAlumnosSupabase(cliente).guardar(alumnoDePrueba({ id: ALUMNO_DEL_CONTRATO }));
-    return crearMovimientosSupabase(cliente);
+  describe('contrato MovimientosRepo · Supabase', () => {
+    let repo;
+
+    beforeEach(async () => {
+      await limpiar();
+      await crearAlumnosSupabase(cliente).guardar(alumnoDePrueba({ id: ALUMNO_DEL_CONTRATO }));
+      repo = crearMovimientosSupabase(cliente);
+    });
+
+    for (const [nombre, caso] of Object.entries(casosContratoMovimientosRepo)) it(nombre, () => caso(repo));
   });
 });

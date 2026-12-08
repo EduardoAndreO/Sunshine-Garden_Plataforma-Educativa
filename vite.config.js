@@ -32,8 +32,12 @@ export default defineConfig({
     include: ['tests/unit/**/*.test.js', 'tests/integration/**/*.test.js'],
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'lcov'],
-      include: ['src/**/*.js'],
+      // lcov para SonarCloud; json-summary es el archivo que se versiona como evidencia (entregable 12).
+      reporter: ['text', 'lcov', 'json-summary'],
+      // Las mismas carpetas que sonar.sources, para que el % local y el de SonarCloud midan lo mismo.
+      include: ['src/**/*.js', 'api/**/*.js', 'scripts/**/*.js', 'middleware.js'],
+      // scripts/*.mjs son bordes delgados de CLI (leen entorno y archivos); los prueba el CI migrando ×2.
+      // Su lógica vive en scripts/lib/, que sí entra en la cobertura.
     },
   },
 });
