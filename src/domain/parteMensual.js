@@ -26,6 +26,11 @@ export function calcularFinalPorSexo(inicialDelSexo, movimientos, sexo) {
   return final;
 }
 
+// El parte cuadra cuando el final de cada sexo coincide con la matrícula activa: la meta es 0 diferencias.
+export function cuadraConMatricula(final, matricula) {
+  return final.F === matricula.F && final.M === matricula.M;
+}
+
 export function calcularParteMensual({ inicial, movimientos }) {
   validarTipos(movimientos);
 
