@@ -1,6 +1,6 @@
 // Contrato del repositorio de movimientos (regla 2 de CLAUDE.md). Memoria y Supabase cumplen los mismos tests.
-// crearRepo() recibe los ids de alumnos que ya existen (Supabase tiene FK; Memoria lo ignora).
-import { describe, it, expect, beforeEach } from 'vitest';
+// Cada adaptador crea un repo vacío en su beforeEach (Supabase además crea el alumno del contrato por la FK).
+import { expect } from 'vitest';
 
 export const ALUMNO_DEL_CONTRATO = 'aa000000-0000-4000-8000-000000000001';
 
@@ -18,46 +18,40 @@ const INGRESO_NOV = movimiento({ id: 'bb000000-0000-4000-8000-000000000002', tip
 const TRASLADO_DIC = movimiento({ id: 'bb000000-0000-4000-8000-000000000003', tipo: 'traslado', fecha: '2026-12-01' });
 const INGRESO_OCT_ULTIMO_DIA = movimiento({ id: 'bb000000-0000-4000-8000-000000000004', tipo: 'ingreso', fecha: '2026-10-31' });
 
-export function probarContratoMovimientosRepo(nombre, crearRepo) {
-  describe(`contrato MovimientosRepo · ${nombre}`, () => {
-    let repo;
+// Cada caso recibe un repo vacío (con el alumno del contrato ya creado si hay FK). Los archivos de test los
+// registran con it() a la vista (S2187).
+export const casosContratoMovimientosRepo = {
+  registrarMovimiento_nuevo_devuelveCreadoTrue: async (repo) => {
+    expect(await repo.registrarMovimiento(EGRESO_NOV)).toEqual({ creado: true });
+  },
 
-    beforeEach(async () => {
-      repo = await crearRepo();
-    });
+  // Regla 5: el reintento (o la cola offline) manda el mismo id; no debe haber doble egreso en el parte.
+  registrarMovimiento_mismoIdDosVeces_noDuplicaYAvisaQueYaExistia: async (repo) => {
+    await repo.registrarMovimiento(EGRESO_NOV);
 
-    it('registrarMovimiento_nuevo_devuelveCreadoTrue', async () => {
-      expect(await repo.registrarMovimiento(EGRESO_NOV)).toEqual({ creado: true });
-    });
+    expect(await repo.registrarMovimiento(EGRESO_NOV)).toEqual({ creado: false });
+    expect(await repo.deAlumno(ALUMNO_DEL_CONTRATO)).toHaveLength(1);
+  },
 
-    // Regla 5: el reintento (o la cola offline) manda el mismo id; no debe haber doble egreso en el parte.
-    it('registrarMovimiento_mismoIdDosVeces_noDuplicaYAvisaQueYaExistia', async () => {
-      await repo.registrarMovimiento(EGRESO_NOV);
+  delMes_soloLosDeEseMesOrdenadosPorFecha: async (repo) => {
+    for (const m of [TRASLADO_DIC, EGRESO_NOV, INGRESO_OCT_ULTIMO_DIA, INGRESO_NOV]) await repo.registrarMovimiento(m);
 
-      expect(await repo.registrarMovimiento(EGRESO_NOV)).toEqual({ creado: false });
-      expect(await repo.deAlumno(ALUMNO_DEL_CONTRATO)).toHaveLength(1);
-    });
+    const noviembre = await repo.delMes(2026, 11);
 
-    it('delMes_soloLosDeEseMesOrdenadosPorFecha', async () => {
-      for (const m of [TRASLADO_DIC, EGRESO_NOV, INGRESO_OCT_ULTIMO_DIA, INGRESO_NOV]) await repo.registrarMovimiento(m);
+    expect(noviembre).toEqual([INGRESO_NOV, EGRESO_NOV]);
+  },
 
-      const noviembre = await repo.delMes(2026, 11);
+  delMes_sinMovimientos_devuelveVacio: async (repo) => {
+    expect(await repo.delMes(2026, 2)).toEqual([]);
+  },
 
-      expect(noviembre).toEqual([INGRESO_NOV, EGRESO_NOV]);
-    });
+  delMes_diciembre_noSePasaAEneroDelOtroAnio: async (repo) => {
+    await repo.registrarMovimiento(TRASLADO_DIC);
 
-    it('delMes_sinMovimientos_devuelveVacio', async () => {
-      expect(await repo.delMes(2026, 2)).toEqual([]);
-    });
+    expect(await repo.delMes(2026, 12)).toEqual([TRASLADO_DIC]);
+  },
 
-    it('delMes_diciembre_noSePasaAEneroDelOtroAnio', async () => {
-      await repo.registrarMovimiento(TRASLADO_DIC);
-
-      expect(await repo.delMes(2026, 12)).toEqual([TRASLADO_DIC]);
-    });
-
-    it('deAlumno_alumnoSinMovimientos_devuelveVacio', async () => {
-      expect(await repo.deAlumno('aa000000-0000-4000-8000-0000000000ff')).toEqual([]);
-    });
-  });
-}
+  deAlumno_alumnoSinMovimientos_devuelveVacio: async (repo) => {
+    expect(await repo.deAlumno('aa000000-0000-4000-8000-0000000000ff')).toEqual([]);
+  },
+};
