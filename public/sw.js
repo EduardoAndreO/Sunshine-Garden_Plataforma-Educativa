@@ -41,6 +41,10 @@ self.addEventListener('activate', (evento) => {
 
 const esMismoOrigen = (url) => url.origin === self.location.origin;
 
+// Guardar en caché es un extra: si falla (por ejemplo, sin espacio), la respuesta igual llega a la usuaria.
+const guardarEnCache = (cache, peticion, respuesta) =>
+  cache.put(peticion, respuesta).catch((error) => console.warn('No se pudo guardar en caché', error));
+
 // El portal privado y la API nunca se guardan: los datos de menores no quedan en la caché del teléfono.
 const esPrivado = (url) => url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin');
 
@@ -48,7 +52,7 @@ async function primeroLaRed(peticion) {
   const cache = await caches.open(CACHE);
   try {
     const respuesta = await fetch(peticion);
-    if (respuesta.ok) cache.put(peticion, respuesta.clone());
+    if (respuesta.ok) guardarEnCache(cache, peticion, respuesta.clone());
     return respuesta;
   } catch {
     const guardada = await cache.match(peticion, { ignoreSearch: true });
@@ -65,7 +69,7 @@ async function primeroLaCache(peticion) {
   const respuesta = await fetch(peticion);
   if (respuesta.ok) {
     const cache = await caches.open(CACHE);
-    cache.put(peticion, respuesta.clone());
+    guardarEnCache(cache, peticion, respuesta.clone());
   }
   return respuesta;
 }
