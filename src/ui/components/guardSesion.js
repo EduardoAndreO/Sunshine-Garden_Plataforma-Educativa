@@ -8,9 +8,11 @@ export async function exigirSesion({ auth, redirigir, rutaActual }) {
   return null;
 }
 
-// Solo se aceptan rutas internas ("/admin"), nunca "//otro-sitio" ni "https://...": evita redirecciones abiertas.
+// Lista blanca de rutas a las que el login puede volver. Filtrar el texto ("empieza con /", "no con //")
+// siempre deja algún truco afuera; devolver una constante propia hace imposible una redirección abierta (S6105).
+const RUTAS_DE_REGRESO = ['/admin'];
+
 export function destinoSeguro(siguiente, porDefecto = '/admin') {
-  if (typeof siguiente !== 'string') return porDefecto;
-  if (!siguiente.startsWith('/') || siguiente.startsWith('//') || siguiente.includes('\\'))return porDefecto;
-  return siguiente;
+  const posicion = RUTAS_DE_REGRESO.indexOf(siguiente);
+  return posicion === -1 ? porDefecto : RUTAS_DE_REGRESO[posicion];
 }
