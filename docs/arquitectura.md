@@ -64,7 +64,7 @@ flowchart TB
   `0000_compat_auth.sql` crea `auth.uid()` allí, para que las políticas RLS sean las mismas que en Supabase.
 - La seguridad no depende de la UI: RLS por rol en todas las tablas y `/api/*` verifica el JWT (401/403).
 - La cola offline (IndexedDB) vive dentro de la PWA y reenvía con un UUID generado en el cliente, así que los
-  reintentos no duplican registros (ADR-003, pendiente).
+  reintentos no duplican registros ([ADR-003](adr/ADR-003-offline-idempotencia.md); la cola sigue pendiente).
 
 ## Capas dentro de la PWA y la API
 
@@ -79,5 +79,4 @@ Las dependencias apuntan hacia adentro: el dominio no importa Supabase, `fetch`,
 
 ## Pendiente para la versión final (F6)
 - Confirmar los contenedores contra lo que quede publicado en F4 (dominio, consumidor de `eventos`).
-- Agregar ADR-003 (frontera offline e idempotencia).
 - Explicar qué se sacrificó y por qué (entregable 7).

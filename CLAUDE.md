@@ -22,7 +22,10 @@ commits convencionales. ADRs con las secciones exactas "Contexto", "Decisión" y
 - Backend: funciones serverless de Vercel en `/api/*` (Node 22 LTS) — solo adaptadores del borde.
 - Datos/Auth/Storage: Supabase (PostgreSQL + Auth + RLS + Storage para fotos).
 - Tests: Vitest (unit + cobertura lcov), Playwright (E2E). CI: GitHub Actions. Calidad: SonarCloud.
-- Sin Docker local (ADR-002): las migraciones se prueban en el PostgreSQL efímero del CI y en el proyecto Supabase demo.
+- Migraciones (ADR-002): se prueban en el PostgreSQL efímero del CI y en el proyecto Supabase demo.
+- Docker básico (ADR-004, modifica en parte ADR-002): `Dockerfile` (nginx) y `docker-compose.yml`
+  (PostgreSQL 16 → migrar ×2 → semillas demo → sitio) solo para reproducir el sistema; producción sigue en Vercel + Supabase.
+- Offline e idempotencia (ADR-003): SW network-first `sunshine-garden-v1`, `/admin` y `/api/*` sin caché, uuid del cliente.
 
 ## Reglas no negociables
 1. **Arquitectura en capas (cebolla).** `src/domain` no importa NADA de Supabase, fetch, DOM ni HTTP.
