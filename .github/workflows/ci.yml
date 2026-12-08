@@ -29,7 +29,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # --ignore-scripts: ninguna dependencia necesita scripts de instalación; así no corre código ajeno (S6505).
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - name: Tests unitarios con cobertura (lcov)
         run: npm run test:cov
@@ -40,7 +41,7 @@ jobs:
       # Solo si el repo tiene el secreto SONAR_TOKEN (los PR desde forks no lo reciben).
       - name: Análisis de SonarCloud
         if: env.SONAR_TOKEN != ''
-        uses: SonarSource/sonarqube-scan-action@v6
+        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6.0.0, fijada por SHA (S7637)
       # Mismo build que corre Vercel: si no compila aquí, no se despliega roto.
       - run: npm run build
 
@@ -70,8 +71,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # --ignore-scripts: ninguna dependencia necesita scripts de instalación; así no corre código ajeno (S6505).
+      - run: npm ci --ignore-scripts
+      - run: npm run e2e:navegador
       # Contra el contenedor (mismas cabeceras y 404 real que Vercel), no contra `vite preview`.
       - name: Levantar el sitio en Docker
         run: |
@@ -111,7 +113,8 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
+          # Sin contraseña: el contenedor solo vive durante este job y solo escucha en el runner (S2068).
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: sunshine
         ports:
           - 5432:5432
@@ -121,16 +124,16 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      # Credenciales de un contenedor desechable que solo vive durante este job; no son secretos.
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/sunshine
-      DATABASE_URL_TEST: postgres://postgres:postgres@localhost:5432/sunshine
+      DATABASE_URL: postgres://postgres@localhost:5432/sunshine
+      DATABASE_URL_TEST: postgres://postgres@localhost:5432/sunshine
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # --ignore-scripts: ninguna dependencia necesita scripts de instalación; así no corre código ajeno (S6505).
+      - run: npm ci --ignore-scripts
 
       - name: Migrar (1.ª corrida)
         run: npm run db:migrate
@@ -181,4 +184,4 @@ jobs:
         run: npm run db:export
 
       - name: Tests de integración
-        run: npx vitest run tests/integration
+        run: npm test -- tests/integration
