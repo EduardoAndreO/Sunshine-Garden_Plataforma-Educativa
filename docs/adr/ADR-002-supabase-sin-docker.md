@@ -1,6 +1,8 @@
 # ADR-002: Supabase en la nube como base de datos y autenticación, sin Docker local
 
-- **Estado:** aceptado (borrador F0, se revisa en F1)
+- **Estado:** aceptado, **modificado en parte por [ADR-004](ADR-004-docker-basico.md)** (2026-12-06): el punto
+  "sin Docker" ya no rige; hay una imagen Docker básica y un Docker Compose para reproducir el sistema. Supabase en la
+  nube para datos y Auth sigue vigente.
 - **Fecha:** 2026-11-29
 - **Autor:** Eduardo André Orellana Mejía
 - **Relacionado:** [ADR-001](ADR-001-arquitectura.md) (monolito modular con Supabase)
@@ -67,4 +69,5 @@ porque el mismo control (base limpia, migrar ×2) lo da el CI sin costo de insta
 - El plan gratuito de Supabase pausa los proyectos inactivos; hay que tenerlo en cuenta antes de la demo y la defensa.
 
 **Pendientes**
-- ADR-003: frontera offline e idempotencia (antes numerado como ADR-002 en el plan).
+- ~~ADR-003: frontera offline e idempotencia~~: escrito en [ADR-003](ADR-003-offline-idempotencia.md).
+- ~~Docker~~: se retomó como herramienta de reproducción en [ADR-004](ADR-004-docker-basico.md); producción no cambia.
