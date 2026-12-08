@@ -4,7 +4,7 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 COPY . .
 # Variables públicas del navegador (VITE_*): se hornean en el bundle al compilar. Sin ellas el login
 # muestra "no configurado" y el portal queda cerrado (falla segura).
@@ -17,7 +17,8 @@ ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL \
 RUN npm run build
 
 # Etapa 2: solo los archivos estáticos sobre nginx, sin Node ni node_modules (imagen chica, menos superficie).
-FROM nginx:1.27-alpine
+# Variante sin root (usuario 101): si alguien rompe nginx, no es root dentro del contenedor (S6471).
+FROM nginxinc/nginx-unprivileged:1.27-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/cabeceras.conf /etc/nginx/cabeceras.conf
 COPY --from=build /app/dist /usr/share/nginx/html
