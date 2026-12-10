@@ -4,8 +4,8 @@
 // Frontera offline: sin red se ven las páginas ya visitadas y la página offline; nada se escribe sin red todavía
 // (la cola offline idempotente llega con ADR-003).
 const CACHE = 'sunshine-garden-v1';
-// Sin .html: Vercel (cleanUrls) responde /offline.html con un 308 y una respuesta redirigida no sirve
-// para una navegación, así que el respaldo offline fallaba en producción.
+// Sin .html: es la URL que usa el sitio (vercel.json la reescribe a /offline.html). Con cleanUrls, /offline.html
+// respondía un 308 y una respuesta redirigida no sirve para una navegación.
 const PAGINA_OFFLINE = '/offline';
 
 const PRECACHE = [
