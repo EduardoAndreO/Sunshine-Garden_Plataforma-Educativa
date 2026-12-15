@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { crearAlumnosSupabase } from '../../../src/infrastructure/repos/alumnosSupabase.js';
 import { crearMovimientosSupabase } from '../../../src/infrastructure/repos/movimientosSupabase.js';
+import { crearPartesMensualesSupabase } from '../../../src/infrastructure/repos/partesMensualesSupabase.js';
 import { ErrorPersistencia } from '../../../src/application/errores.js';
 
 // Imita el query builder de supabase-js: cada método encadenable se anota y el await devuelve la respuesta.
@@ -176,5 +177,22 @@ describe('movimientosSupabase', () => {
     const cliente = crearSupabaseFalso({ data: [fila], error: null });
 
     expect(await crearMovimientosSupabase(cliente).deAlumno(MOVIMIENTO.alumnoId)).toEqual([MOVIMIENTO]);
+  });
+});
+
+describe('PartesMensualesSupabase', () => {
+  it('finalCerrado_filaDeLaTabla_laTraduceAFinalPorSexo', async () => {
+    const cliente = crearSupabaseFalso({ data: { final_f: 7, final_m: 5 }, error: null });
+
+    const final = await crearPartesMensualesSupabase(cliente).finalCerrado(2026, 10);
+
+    expect(final).toEqual({ F: 7, M: 5 });
+    expect(cliente.llamadas).toContainEqual(['eq', 'cerrado', true]);
+  });
+
+  it('finalCerrado_errorDeSupabase_lanzaErrorPersistencia', async () => {
+    const cliente = crearSupabaseFalso({ data: null, error: { message: 'sin red' } });
+
+    await expect(crearPartesMensualesSupabase(cliente).finalCerrado(2026, 10)).rejects.toBeInstanceOf(ErrorPersistencia);
   });
 });

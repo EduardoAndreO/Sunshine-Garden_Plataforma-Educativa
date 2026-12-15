@@ -8,6 +8,12 @@ import { casosContratoAlumnosRepo, sembrarAlumnosDelContrato, alumnoDePrueba } f
 import { casosContratoMovimientosRepo, ALUMNO_DEL_CONTRATO } from '../contratos/movimientosRepo.contrato.js';
 import { crearAlumnosSupabase } from '../../src/infrastructure/repos/alumnosSupabase.js';
 import { crearMovimientosSupabase } from '../../src/infrastructure/repos/movimientosSupabase.js';
+import {
+  casosContratoPartesMensualesRepo,
+  PARTES_DEL_CONTRATO,
+  ANIO_DEL_CONTRATO,
+} from '../contratos/partesMensualesRepo.contrato.js';
+import { crearPartesMensualesSupabase } from '../../src/infrastructure/repos/partesMensualesSupabase.js';
 
 const URL = process.env.SUPABASE_URL_TEST;
 const LLAVE = process.env.SUPABASE_SERVICE_KEY_TEST;
@@ -48,5 +54,20 @@ describe.skipIf(!URL || !LLAVE)('repos Supabase contra el proyecto demo', () => 
     });
 
     for (const [nombre, caso] of Object.entries(casosContratoMovimientosRepo)) it(nombre, () => caso(repo));
+  });
+
+  describe('contrato PartesMensualesRepo · Supabase', () => {
+    let repo;
+
+    // La tabla guarda columnas por sexo; el contrato habla de { final: { F, M } }.
+    const aFila = (p) => ({ anio: p.anio, mes: p.mes, final_f: p.final.F, final_m: p.final.M, cerrado: p.cerrado });
+
+    beforeEach(async () => {
+      await cliente.from('partes_mensuales').delete().eq('anio', ANIO_DEL_CONTRATO);
+      await cliente.from('partes_mensuales').insert(PARTES_DEL_CONTRATO.map(aFila));
+      repo = crearPartesMensualesSupabase(cliente);
+    });
+
+    for (const [nombre, caso] of Object.entries(casosContratoPartesMensualesRepo)) it(nombre, () => caso(repo));
   });
 });

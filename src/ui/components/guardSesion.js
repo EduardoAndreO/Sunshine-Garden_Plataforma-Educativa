@@ -10,7 +10,7 @@ export async function exigirSesion({ auth, redirigir, rutaActual }) {
 
 // Lista blanca de rutas a las que el login puede volver. Filtrar el texto ("empieza con /", "no con //")
 // siempre deja algún truco afuera; devolver una constante propia hace imposible una redirección abierta (S6105).
-const RUTAS_DE_REGRESO = ['/admin'];
+const RUTAS_DE_REGRESO = ['/admin', '/admin/matricula', '/admin/parte'];
 
 export function destinoSeguro(siguiente, porDefecto = '/admin') {
   const posicion = RUTAS_DE_REGRESO.indexOf(siguiente);

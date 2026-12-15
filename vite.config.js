@@ -23,6 +23,8 @@ export default defineConfig({
         inicio: resolve(import.meta.dirname, 'index.html'),
         login: resolve(import.meta.dirname, 'login.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
+        matricula: resolve(import.meta.dirname, 'admin/matricula.html'),
+        parte: resolve(import.meta.dirname, 'admin/parte.html'),
       },
     },
   },
@@ -36,6 +38,16 @@ export default defineConfig({
       reporter: ['text', 'lcov', 'json-summary'],
       // Las mismas carpetas que sonar.sources, para que el % local y el de SonarCloud midan lo mismo.
       include: ['src/**/*.js', 'api/**/*.js', 'scripts/**/*.js', 'middleware.js'],
+      // Igual que sonar.coverage.exclusions: lo que solo corre en el navegador lo cubre el E2E.
+      exclude: [
+        'src/ui/pages/**',
+        'src/ui/components/dom.js',
+        'src/ui/components/vistas.js',
+        'src/ui/components/portal.js',
+        'src/ui/components/repos.js',
+        'src/ui/components/registrarServiceWorker.js',
+        'src/infrastructure/auth/clienteNavegador.js',
+      ],
       // scripts/*.mjs son bordes delgados de CLI (leen entorno y archivos); los prueba el CI migrando ×2.
       // Su lógica vive en scripts/lib/, que sí entra en la cobertura.
     },

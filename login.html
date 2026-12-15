@@ -33,20 +33,24 @@
       <a href="/">Sunshine Garden</a>
     </header>
     <main>
-      <h1>Iniciar sesión</h1>
-      <form id="form-login" method="post" action="/login" novalidate>
-        <label>
-          Correo electrónico
-          <input name="correo" type="email" autocomplete="username" inputmode="email" required />
-        </label>
-        <label>
-          Contraseña
-          <input name="clave" type="password" autocomplete="current-password" minlength="6" required />
-        </label>
-        <p id="mensaje-login" class="mensaje-error" role="alert" aria-live="polite"></p>
-        <button class="boton" type="submit">Entrar</button>
-      </form>
-      <p><a href="/">Volver al inicio</a></p>
+      <section class="tarjeta tarjeta-acceso" aria-labelledby="titulo-login">
+        <img class="logo" src="/icons/icon-192.png" alt="" width="72" height="72" />
+        <h1 id="titulo-login">Iniciar sesión</h1>
+        <p class="texto-suave">Entrá con el correo y la contraseña que te dio la dirección del jardín.</p>
+        <form id="form-login" method="post" action="/login" novalidate>
+          <label>
+            Correo electrónico
+            <input name="correo" type="email" autocomplete="username" inputmode="email" required />
+          </label>
+          <label>
+            Contraseña
+            <input name="clave" type="password" autocomplete="current-password" minlength="6" required />
+          </label>
+          <p id="mensaje-login" class="mensaje-error" role="alert" aria-live="polite"></p>
+          <button class="boton boton-bloque" type="submit">Entrar</button>
+        </form>
+      </section>
+      <p class="vacio"><a href="/">Volver al inicio</a></p>
     </main>
   </body>
 </html>

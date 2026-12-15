@@ -23,6 +23,15 @@ test('portal_sinSesion_redirigeALoginSinMostrarContenido', async ({ page }) => {
   await expect(page.locator('#portal')).toHaveCount(0);
 });
 
+for (const ruta of ['/admin/matricula', '/admin/parte']) {
+  test(`portal_${ruta.split('/').pop()}SinSesion_redirigeALoginSinMostrarContenido`, async ({ page }) => {
+    await page.goto(ruta);
+
+    await expect(page).toHaveURL(/\/login/);
+    await expect(page.locator('#portal')).toHaveCount(0);
+  });
+}
+
 test('paginaInexistente_responde404', async ({ request }) => {
   // `vite preview` devuelve index.html para cualquier ruta; el 404 real solo existe en Vercel o en Docker.
   test.skip(!process.env.BASE_URL, 'requiere BASE_URL (Vercel o el contenedor Docker)');

@@ -8,6 +8,8 @@
   "rewrites": [
     { "source": "/login", "destination": "/login.html" },
     { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/matricula", "destination": "/admin/matricula.html" },
+    { "source": "/admin/parte", "destination": "/admin/parte.html" },
     { "source": "/offline", "destination": "/offline.html" }
   ],
   "headers": [

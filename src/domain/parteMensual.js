@@ -31,6 +31,20 @@ export function cuadraConMatricula(final, matricula) {
   return final.F === matricula.F && final.M === matricula.M;
 }
 
+const porSexo = (movimientos, tipo) => ({
+  F: contar(movimientos, tipo, 'F'),
+  M: contar(movimientos, tipo, 'M'),
+});
+
+// Las columnas del libro entre el inicial y el final: cuántos ingresos, egresos y traslados hubo por sexo.
+export function desglosarMovimientos(movimientos) {
+  return {
+    ingresos: porSexo(movimientos, 'ingreso'),
+    egresos: porSexo(movimientos, 'egreso'),
+    traslados: porSexo(movimientos, 'traslado'),
+  };
+}
+
 export function calcularParteMensual({ inicial, movimientos }) {
   validarTipos(movimientos);
 
@@ -38,5 +52,10 @@ export function calcularParteMensual({ inicial, movimientos }) {
     F: calcularFinalPorSexo(inicial.F, movimientos, 'F'),
     M: calcularFinalPorSexo(inicial.M, movimientos, 'M'),
   };
-  return { final, total: { final: final.F + final.M } };
+  return {
+    inicial: { F: inicial.F, M: inicial.M },
+    ...desglosarMovimientos(movimientos),
+    final,
+    total: { final: final.F + final.M },
+  };
 }
