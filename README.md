@@ -85,7 +85,8 @@ npm run db:export      # genera docs/db-export.json (esquema y conteos, sin dato
 ```
 
 Las usuarias demo son `admin@demo.sunshine.test` y `editora@demo.sunshine.test`. Su contraseña no está en el repo:
-sale de `DEMO_PASSWORD` al sembrar y se entrega aparte para el recorrido guiado.
+sale de `DEMO_PASSWORD` al sembrar y se entrega aparte para el recorrido guiado. Para cambiarla, poné la nueva en
+`DEMO_PASSWORD` (`.env`) y corré `npm run db:seed:demo`: la semilla `0004_clave_demo.sql` la actualiza.
 
 ## Estructura
 
