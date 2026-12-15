@@ -55,11 +55,12 @@ async function iniciarMatricula() {
   let espera;
   campo.addEventListener('input', () => {
     clearTimeout(espera);
-    espera = setTimeout(() => buscar(campo.value.trim()), ESPERA_AL_ESCRIBIR_MS);
+    // buscar() atrapa sus propios errores: no hay nada que esperar dentro del temporizador.
+    espera = setTimeout(() => void buscar(campo.value.trim()), ESPERA_AL_ESCRIBIR_MS);
   });
   document.querySelector('#form-buscar').addEventListener('submit', (evento) => {
     evento.preventDefault();
-    buscar(campo.value.trim());
+    void buscar(campo.value.trim());
   });
 
   campo.value = new URLSearchParams(location.search).get('q') ?? '';
