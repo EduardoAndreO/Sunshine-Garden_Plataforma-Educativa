@@ -26,3 +26,22 @@ formulario.addEventListener('submit', async (evento) => {
     boton.disabled = false;
   }
 });
+
+// Ver/ocultar la contraseña: en el celular es fácil equivocarse al escribirla a ciegas.
+const campoClave = document.querySelector('#clave');
+const botonVer = document.querySelector('#ver-clave');
+botonVer.addEventListener('click', () => {
+  const mostrando = campoClave.type === 'text';
+  campoClave.type = mostrando ? 'password' : 'text';
+  botonVer.setAttribute('aria-pressed', String(!mostrando));
+  botonVer.setAttribute('aria-label', mostrando ? 'Mostrar la contraseña' : 'Ocultar la contraseña');
+  botonVer.textContent = mostrando ? '👁️' : '🙈';
+});
+
+// Acceso rápido del modo demostración: llena solo el correo ficticio; la contraseña nunca está en el código.
+for (const chip of document.querySelectorAll('[data-correo-demo]')) {
+  chip.addEventListener('click', () => {
+    formulario.querySelector('#correo').value = chip.dataset.correoDemo;
+    campoClave.focus();
+  });
+}
