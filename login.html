@@ -32,25 +32,41 @@
       <img src="/icons/icon-192.png" alt="" width="40" height="40" />
       <a href="/">Sunshine Garden</a>
     </header>
-    <main>
+    <main class="login-pagina">
+      <div class="login-arte" aria-hidden="true">
+        <img src="/icons/icon-512.png" alt="" width="360" height="360" />
+        <p class="login-frase">🌟 Un solo registro para todo el jardín</p>
+      </div>
       <section class="tarjeta tarjeta-acceso" aria-labelledby="titulo-login">
-        <img class="logo" src="/icons/icon-192.png" alt="" width="72" height="72" />
+        <div class="marca">
+          <img src="/icons/icon-192.png" alt="" width="64" height="64" />
+          <div>
+            <p class="marca-nombre">Sunshine Garden</p>
+            <p>Matrícula y Parte Mensual · CEPB Dr. Miguel Paz Barahona</p>
+          </div>
+        </div>
         <h1 id="titulo-login">Iniciar sesión</h1>
-        <p class="texto-suave">Entrá con el correo y la contraseña que te dio la dirección del jardín.</p>
         <form id="form-login" method="post" action="/login" novalidate>
           <label>
-            Correo electrónico
-            <input name="correo" type="email" autocomplete="username" inputmode="email" required />
+            <span><span class="icono" aria-hidden="true">📧</span>Correo electrónico</span>
+            <input id="correo" name="correo" type="email" autocomplete="username" inputmode="email" placeholder="nombre@correo.com" required />
           </label>
           <label>
-            Contraseña
-            <input name="clave" type="password" autocomplete="current-password" minlength="6" required />
+            <span><span class="icono" aria-hidden="true">🔒</span>Contraseña</span>
+            <span class="campo-clave">
+              <input id="clave" name="clave" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required />
+              <button id="ver-clave" class="boton-ver" type="button" aria-controls="clave" aria-pressed="false" aria-label="Mostrar la contraseña">👁️</button>
+            </span>
           </label>
           <p id="mensaje-login" class="mensaje-error" role="alert" aria-live="polite"></p>
-          <button class="boton boton-bloque" type="submit">Entrar</button>
+          <button class="boton boton-bloque" type="submit"><span aria-hidden="true">🚪</span> Iniciar sesión</button>
         </form>
+        <div class="demo">
+          <p><strong>Modo demostración</strong> · solo datos ficticios. Tocá para llenar el correo:</p>
+          <button class="chip" type="button" data-correo-demo="admin@demo.sunshine.test"><span aria-hidden="true">👑</span> Directora (admin)</button>
+        </div>
       </section>
-      <p class="vacio"><a href="/">Volver al inicio</a></p>
     </main>
+    <footer class="pie"><a href="/">Volver al inicio</a></footer>
   </body>
 </html>

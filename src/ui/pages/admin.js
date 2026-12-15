@@ -32,7 +32,7 @@ function dibujarEstado(mes, { parte, faltaCerrar }, matricula) {
 async function cargarPanel() {
   const mes = mesPorDefecto();
   document.querySelector('#mes-del-panel').textContent = mesYAnio(mes);
-  document.querySelector('#titulo-movimientos').textContent = `Movimientos de ${mesYAnio(mes)}`;
+  document.querySelector('#texto-movimientos').textContent = `Movimientos de ${mesYAnio(mes)}`;
   document.querySelector('#enlace-parte').href = `/admin/parte?mes=${mesParaLaUrl(mes)}`;
 
   const repos = crearRepos();

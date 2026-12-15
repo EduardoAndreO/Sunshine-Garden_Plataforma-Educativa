@@ -22,6 +22,7 @@ del CI, en Supabase o en cualquier PostgreSQL 14+.
 | `0001_roles_config.sql` | todos los entornos (lo aplica `db:migrate`) | roles descritos y catálogos del centro |
 | `0002_admin_demo.sql` | solo demo (`db:seed:demo`) | `admin@demo.sunshine.test` y `editora@demo.sunshine.test`; contraseña desde `DEMO_PASSWORD` |
 | `0003_datos_demo.sql` | solo demo (`db:seed:demo`) | 13 alumnos, 6 encargados, movimientos, inventario, acta y cargos, **todo ficticio** |
+| `0004_clave_demo.sql` | solo demo (`db:seed:demo`) | vuelve a poner `DEMO_PASSWORD` como contraseña de las usuarias demo si cambió en `.env` |
 
 Las semillas no se registran en `schema_migrations`: son idempotentes (ids fijos + `ON CONFLICT DO NOTHING`) y se
 pueden correr las veces que haga falta. Los archivos que terminan en `_demo.sql` nunca corren contra producción.
