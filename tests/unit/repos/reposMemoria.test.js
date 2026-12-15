@@ -5,6 +5,8 @@ import { casosContratoAlumnosRepo, sembrarAlumnosDelContrato } from '../../contr
 import { casosContratoMovimientosRepo } from '../../contratos/movimientosRepo.contrato.js';
 import { crearAlumnosMemoria } from '../../../src/infrastructure/repos/alumnosMemoria.js';
 import { crearMovimientosMemoria } from '../../../src/infrastructure/repos/movimientosMemoria.js';
+import { casosContratoPartesMensualesRepo, PARTES_DEL_CONTRATO } from '../../contratos/partesMensualesRepo.contrato.js';
+import { crearPartesMensualesMemoria } from '../../../src/infrastructure/repos/partesMensualesMemoria.js';
 
 describe('contrato AlumnosRepo · Memoria', () => {
   let repo;
@@ -25,4 +27,14 @@ describe('contrato MovimientosRepo · Memoria', () => {
   });
 
   for (const [nombre, caso] of Object.entries(casosContratoMovimientosRepo)) it(nombre, () => caso(repo));
+});
+
+describe('contrato PartesMensualesRepo · Memoria', () => {
+  let repo;
+
+  beforeEach(() => {
+    repo = crearPartesMensualesMemoria(PARTES_DEL_CONTRATO);
+  });
+
+  for (const [nombre, caso] of Object.entries(casosContratoPartesMensualesRepo)) it(nombre, () => caso(repo));
 });
