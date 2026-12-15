@@ -24,3 +24,12 @@ export function esFechaFutura(fecha, hoy) {
 export function esFechaNacimientoValida(fecha, hoy) {
   return esFechaIsoValida(fecha) && !esFechaFutura(fecha, hoy);
 }
+
+const ENERO = 1;
+const DICIEMBRE = 12;
+
+// El inicial de un mes es el final del mes anterior; el de enero sale de diciembre del año anterior.
+export function mesAnterior(anio, mes) {
+  if (mes === ENERO) return { anio: anio - 1, mes: DICIEMBRE };
+  return { anio, mes: mes - 1 };
+}
