@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matrícula · Sunshine Garden</title>
+    <meta name="description" content="Matrícula del jardín en Sunshine Garden: buscar alumnos por nombre y ver quiénes están activos. Requiere iniciar sesión." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#2e7d32" />
+    <meta name="verificacion" content="LEARN-CAP-A932044F" />
+    <link rel="canonical" href="__SITIO_URL__/admin/matricula" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_HN" />
+    <meta property="og:site_name" content="Sunshine Garden" />
+    <meta property="og:title" content="Matrícula · Sunshine Garden" />
+    <meta property="og:description" content="Matrícula del jardín en Sunshine Garden: buscar alumnos por nombre y ver quiénes están activos. Requiere iniciar sesión." />
+    <meta property="og:url" content="__SITIO_URL__/admin/matricula" />
+    <meta property="og:image" content="__SITIO_URL__/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Un sol amarillo sobre el pasto verde del jardín" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script type="module" src="/src/ui/pages/matricula.js"></script>
+  </head>
+  <body class="portal">
+    <header class="cabecera">
+      <img src="/icons/icon-192.png" alt="" width="40" height="40" />
+      <a href="/admin">Sunshine Garden</a>
+      <div class="cabecera-usuaria">
+        <span id="correo-usuaria" class="cabecera-correo"></span>
+        <button id="cerrar-sesion" class="boton boton-barra" type="button">Salir</button>
+      </div>
+    </header>
+    <nav class="navegacion" aria-label="Secciones del portal">
+      <a href="/admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        Inicio
+      </a>
+      <a href="/admin/matricula" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 3.1-6 7-6s7 2.7 7 6v1H2Zm15.5 1v-1c0-1.9-.7-3.6-1.9-4.9 3.6-.3 6.4 1.8 6.4 4.9v1Z"/></svg>
+        Matrícula
+      </a>
+      <a href="/admin/parte">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm8 1.5V8h4.5ZM8 12v2h8v-2Zm0 4v2h8v-2Zm0-8v2h4V8Z"/></svg>
+        Parte Mensual
+      </a>
+    </nav>
+    <main>
+      <!-- Sin sesión solo se ve este aviso: la página no trae datos en el HTML ni los pide (regla 7). -->
+      <p id="verificando" class="vacio" role="status">Verificando tu sesión…</p>
+      <div id="portal" class="oculto">
+        <div class="encabezado-pagina">
+          <h1>Matrícula</h1>
+          <p>Alumnos del jardín. Escribí parte del nombre para buscar.</p>
+        </div>
+        <ul id="conteo-matricula" class="cifras" aria-live="polite"></ul>
+        <form id="form-buscar" class="buscador" role="search" action="/admin/matricula" method="get">
+          <label for="texto-buscado" class="solo-lectores">Buscar alumno por nombre</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+          <input id="texto-buscado" name="q" type="search" autocomplete="off" placeholder="Ej.: Camila" />
+        </form>
+        <p id="resumen-busqueda" class="texto-suave" aria-live="polite"></p>
+        <ul id="lista-alumnos" class="lista"><li class="vacio">Cargando la matrícula…</li></ul>
+      </div>
+    </main>
+  </body>
+</html>

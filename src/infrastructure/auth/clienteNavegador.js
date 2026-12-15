@@ -10,4 +10,6 @@ function crearCliente() {
   return createClient(url, llaveAnonima, { auth: { persistSession: true, autoRefreshToken: true } });
 }
 
-export const auth = crearAuthSupabase(crearCliente());
+// El mismo cliente sirve a la autenticación y a los repos: así las consultas llevan la sesión y pasan por la RLS.
+export const cliente = crearCliente();
+export const auth = crearAuthSupabase(cliente);

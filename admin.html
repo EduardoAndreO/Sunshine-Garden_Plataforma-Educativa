@@ -27,29 +27,60 @@
     <link rel="stylesheet" href="/css/app.css" />
     <script type="module" src="/src/ui/pages/admin.js"></script>
   </head>
-  <body>
+  <body class="portal">
     <header class="cabecera">
       <img src="/icons/icon-192.png" alt="" width="40" height="40" />
-      <a href="/">Sunshine Garden</a>
+      <a href="/admin">Sunshine Garden</a>
+      <div class="cabecera-usuaria">
+        <span id="correo-usuaria" class="cabecera-correo"></span>
+        <button id="cerrar-sesion" class="boton boton-barra" type="button">Salir</button>
+      </div>
     </header>
+    <nav class="navegacion" aria-label="Secciones del portal">
+      <a href="/admin" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        Inicio
+      </a>
+      <a href="/admin/matricula">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3.3 3.1-6 7-6s7 2.7 7 6v1H2Zm15.5 1v-1c0-1.9-.7-3.6-1.9-4.9 3.6-.3 6.4 1.8 6.4 4.9v1Z"/></svg>
+        Matrícula
+      </a>
+      <a href="/admin/parte">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm8 1.5V8h4.5ZM8 12v2h8v-2Zm0 4v2h8v-2Zm0-8v2h4V8Z"/></svg>
+        Parte Mensual
+      </a>
+    </nav>
     <main>
-      <!-- Sin sesión solo se ve este aviso: el portal no trae datos en el HTML (regla 7). -->
-      <p id="verificando" role="status">Verificando tu sesión…</p>
-      <section id="portal" class="oculto" aria-labelledby="titulo-portal">
-        <h1 id="titulo-portal">Portal del jardín</h1>
-        <p>Sesión iniciada como <strong id="correo-usuaria"></strong>.</p>
-        <ul class="tarjetas">
-          <li class="tarjeta">
-            <h2>Parte Mensual</h2>
-            <p>Próximamente: registrar ingresos, egresos y traslados y ver el parte por niñas y varones.</p>
-          </li>
-          <li class="tarjeta">
-            <h2>Matrícula</h2>
-            <p>Próximamente: buscar alumnos activos por nombre.</p>
-          </li>
-        </ul>
-        <p><button id="cerrar-sesion" class="boton boton-secundario" type="button">Cerrar sesión</button></p>
-      </section>
+      <!-- Sin sesión solo se ve este aviso: la página no trae datos en el HTML ni los pide (regla 7). -->
+      <p id="verificando" class="vacio" role="status">Verificando tu sesión…</p>
+      <div id="portal" class="oculto">
+        <div class="encabezado-pagina">
+          <h1 id="titulo-portal">Hola, bienvenida</h1>
+          <p>Resumen de <strong id="mes-del-panel">este mes</strong> en el jardín.</p>
+        </div>
+        <div id="estado-panel" aria-live="polite"><p class="vacio">Cargando el resumen…</p></div>
+        <div class="columnas">
+          <section aria-labelledby="titulo-movimientos">
+            <h2 id="titulo-movimientos">Movimientos del mes</h2>
+            <ul id="movimientos-del-mes" class="lista"><li class="vacio">Cargando…</li></ul>
+          </section>
+          <section aria-labelledby="titulo-accesos">
+            <h2 id="titulo-accesos">¿Qué querés hacer?</h2>
+            <ul class="tarjetas tarjetas-una-columna">
+              <li class="tarjeta">
+                <h3>Ver el Parte Mensual</h3>
+                <p>Inicial, ingresos, egresos, traslados y final, por niñas y varones, listo para imprimir.</p>
+                <a id="enlace-parte" class="boton boton-bloque" href="/admin/parte">Abrir el parte</a>
+              </li>
+              <li class="tarjeta">
+                <h3>Buscar en la matrícula</h3>
+                <p>Encontrá a un alumno por su nombre y mirá si está activo.</p>
+                <a class="boton boton-secundario boton-bloque" href="/admin/matricula">Abrir la matrícula</a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>
