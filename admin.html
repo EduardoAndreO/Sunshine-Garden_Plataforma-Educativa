@@ -54,28 +54,31 @@
       <!-- Sin sesión solo se ve este aviso: la página no trae datos en el HTML ni los pide (regla 7). -->
       <p id="verificando" class="vacio" role="status">Verificando tu sesión…</p>
       <div id="portal" class="oculto">
-        <div class="encabezado-pagina">
-          <h1 id="titulo-portal">Hola, bienvenida</h1>
-          <p>Resumen de <strong id="mes-del-panel">este mes</strong> en el jardín.</p>
+        <div class="saludo">
+          <img src="/icons/icon-192.png" alt="" width="120" height="120" />
+          <div>
+            <h1 id="titulo-portal">¡Buen día! <span aria-hidden="true">🌼</span></h1>
+            <p>Así va el jardín en <strong id="mes-del-panel">este mes</strong>: matrícula, movimientos y el Parte Mensual.</p>
+          </div>
         </div>
         <div id="estado-panel" aria-live="polite"><p class="vacio">Cargando el resumen…</p></div>
         <div class="columnas">
           <section aria-labelledby="titulo-movimientos">
-            <h2 id="titulo-movimientos">Movimientos del mes</h2>
+            <h2 id="titulo-movimientos"><span class="icono" aria-hidden="true">📋</span><span id="texto-movimientos">Movimientos del mes</span></h2>
             <ul id="movimientos-del-mes" class="lista"><li class="vacio">Cargando…</li></ul>
           </section>
           <section aria-labelledby="titulo-accesos">
-            <h2 id="titulo-accesos">¿Qué querés hacer?</h2>
+            <h2 id="titulo-accesos"><span class="icono" aria-hidden="true">✨</span>¿Qué querés hacer?</h2>
             <ul class="tarjetas tarjetas-una-columna">
               <li class="tarjeta">
-                <h3>Ver el Parte Mensual</h3>
+                <h3><span class="icono" aria-hidden="true">📊</span>Ver el Parte Mensual</h3>
                 <p>Inicial, ingresos, egresos, traslados y final, por niñas y varones, listo para imprimir.</p>
                 <a id="enlace-parte" class="boton boton-bloque" href="/admin/parte">Abrir el parte</a>
               </li>
               <li class="tarjeta">
-                <h3>Buscar en la matrícula</h3>
+                <h3><span class="icono" aria-hidden="true">👧</span>Buscar en la matrícula</h3>
                 <p>Encontrá a un alumno por su nombre y mirá si está activo.</p>
-                <a class="boton boton-secundario boton-bloque" href="/admin/matricula">Abrir la matrícula</a>
+                <a class="boton boton-azul boton-bloque" href="/admin/matricula">Abrir la matrícula</a>
               </li>
             </ul>
           </section>
