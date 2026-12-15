@@ -23,6 +23,8 @@ export default defineConfig({
         inicio: resolve(import.meta.dirname, 'index.html'),
         login: resolve(import.meta.dirname, 'login.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
+        matricula: resolve(import.meta.dirname, 'admin/matricula.html'),
+        parte: resolve(import.meta.dirname, 'admin/parte.html'),
       },
     },
   },
